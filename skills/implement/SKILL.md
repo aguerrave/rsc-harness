@@ -42,7 +42,7 @@ back — you do not write feature code anyway.
    `sdd.registry_path`. Do not choose a different test command from memory while config exists.
 3. **Read the skill registry.** Open `.rsc/skill-registry.json` if present. Select only the
    relevant stack/process skills for this task, then digest them into compact rules. If the
-   registry is missing, run or recommend `npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc registry refresh` and record the fallback.
+   registry is missing, run or recommend `npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc registry refresh` and record the fallback.
 4. **Read the register.** Open `02-DOCS/wiki/harness/user-profile.md` and read `technical_level`.
    It picks technical terms or plain words with analogies at each checkpoint (see "Checkpoints"
    below). No profile yet → use analogies, and ask before any irreversible step.
@@ -66,7 +66,7 @@ GREEN    → write the least code that makes that test pass. No extra features, 
 TRIANGULATE → add the smallest edge-case test that proves the behavior is not hard-coded
            (only when config.testing.strict_tdd is true and the task has meaningful edge cases).
 REFACTOR → with the test green, clean up names/duplication/shape. Re-run; still green. Only now.
-COMMIT   → commit this task as one logical unit (authorship = Eric; see ship for the rule).
+COMMIT   → commit this task as one logical unit (authorship = the human author, the configured git user; no AI attribution; see ship for the rule).
 ```
 
 The order is load-bearing. **Red before green** is not a suggestion — a test you write *after* the
@@ -98,7 +98,7 @@ invent a looser one; done means that test is green and the traced acceptance cri
 ### b) Risk — computed, never chosen
 
 ```bash
-npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc risk --base <task base sha> --json
+npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc risk --base <task base sha> --json
 ```
 
 It reads the task's **actual** diff through the sello's path table (sello on or off) and prints the
@@ -108,14 +108,14 @@ task's risk forecast. **The agent never picks or argues down its own tier.**
 
 ### c) Review scaled by tier — fresh context
 
-Tier 1 or 2: first call `npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc review ledger round <slug>/<task>` — before **every**
+Tier 1 or 2: first call `npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc review ledger round <slug>/<task>` — before **every**
 review of the task, this first one included. Round 1 is the task's first review, not its first fix.
 
 | Tier | Review |
 | --- | --- |
 | 0 | none — the controls (e) still run |
 | 1 | one fresh-context reviewer; frozen brief in `references/per-task-review.md` |
-| 2 | the three refuters (`refuter-correctness` · `refuter-security` · `refuter-tests`) in parallel, as `../review/SKILL.md` runs them; then `review ledger panel <slug>/<task> --lenses correctness,security,tests` — the push gate checks it. Wait for every reviewer inside the turn; never end the turn to ask whether to continue |
+| 2 | the three refuters (`refuter-correctness` · `refuter-security` · `refuter-tests`) in parallel, using the dispatch names in `../review/SKILL.md` (Codex pairs each `agent_type` with a unique underscore `task_name`); then `review ledger panel <slug>/<task> --lenses correctness,security,tests` — the push gate checks it. Wait for every reviewer inside the turn; never end the turn to ask whether to continue |
 
 Every reviewer gets the **spec**, the **diff as a file** (`scripts/review-package <BASE> <HEAD>`, BASE
 = the task's *recorded* base sha, never `HEAD~1`), the **surrounding code** at that sha (not just the
@@ -126,10 +126,10 @@ finding.
 
 ### d) Consolidate, verify, record
 
-Exactly as `../review/SKILL.md` → *Consolidate, then verify*: `npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc review consolidate
+Exactly as `../review/SKILL.md` → *Consolidate, then verify*: `npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc review consolidate
 <reports…>` (tier 1 too: it applies the downgrade), then `finding-verifier` on every finding it
 marks `verify` — every blocker and should-fix. Findings use the JSON shape in
-`references/per-task-review.md`. Then `npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc review ledger record <findings.json> --task <slug>/<task>`. A
+`references/per-task-review.md`. Then `npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc review ledger record <findings.json> --task <slug>/<task>`. A
 finding the ledger already holds comes back `repeat`: **never raise it again**. When a finding
 closes, record its outcome: `review ledger outcome <id> fixed|false|intentional|irrelevant|parked`
 (`parked` = its task went to the decision queue). The ledger is local (`.rsc/`, not committed);
@@ -339,7 +339,7 @@ outranks the plan, and the plan outranks your in-the-moment preference.
 - **Unresolved `analyze` findings** (contradiction between constitution ↔ spec ↔ plan ↔ tasks) →
   resolve them before any code; they will only get more expensive after the diff exists.
 - **A task forces a constitution violation** → surface it, stop, kick it back to `analyze`/`plan`.
-- **You're on the default branch** → stop before the first commit and ask: branch or default branch (`worktrees`).
+- **You're on a closed default branch** → stop before the first commit and ask: this branch, a new one, or unlock (`worktrees`).
 - **A test won't go red** for the right reason (import error, syntax) → stub the module, fix the test.
 - **The combined suite is red after a parallel merge** → do not checkpoint as done; debug with
   `debug` before continuing.
@@ -349,7 +349,7 @@ outranks the plan, and the plan outranks your in-the-moment preference.
 ## Checklist (copy per task)
 
 ```text
-- [ ] a) RED for the right reason → GREEN → REFACTOR; committed as one unit (authorship = Eric)
+- [ ] a) RED for the right reason → GREEN → REFACTOR; committed as one unit (authorship = the configured git user, no AI attribution)
 - [ ] b) `rsc risk` on the task diff; tier recorded
 - [ ] c) `review ledger round <slug>/<task>` before each review (≤ 3); by tier, fresh context, no pre-judging
 - [ ] d) `review consolidate` + `finding-verifier`; `review ledger record`; outcomes closed

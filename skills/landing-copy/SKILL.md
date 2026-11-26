@@ -71,7 +71,7 @@ The H1 carries the *what*; the subhead carries the *benefit*; both must stay con
 
 ```text
 Bad  — "Reimagine The Future Of Financial Operations"   (clever, 6 words, says nothing)
-Good — "Expense reports done in 30 seconds"             (clear, 5 words, names the outcome)
+Good — "Expense reports done in 30 seconds"             (clear, 6 words, names the outcome)
          Subhead: For finance teams drowning in receipts — snap, submit, approved.
 ```
 
@@ -126,7 +126,7 @@ Common stack: **PAS/AIDA hook → FAB offer → proof → CTA.** How much you ag
 ## Banned phrases gate (before you deliver)
 
 The project's forbidden phrases are enforced, not suggested. Before handing over copy meant to be
-published, write it to a scratch file and run `npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc copy check <file>`. On
+published, write it to a scratch file and run `npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc copy check <file>`. On
 `RSC_COPY_VIOLATION`, rewrite and check again. A negation still counts ("this is not X" uses X), so
 say what it is instead. When the person states a new ban, record it in
 `02-DOCS/wiki/brand/voice-guide.md` under `## Never use`, one phrase per bullet (`word*` also covers

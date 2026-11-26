@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { tmpdir } from './helpers/scratch.js';
 import { join } from 'node:path';
 import { readManifest, evaluateHarness, composeDivergence, PROJECT_OPT_OUTS as BOOTSTRAP_OPT_OUTS } from '../targets/clone-bootstrap.mjs';
 import { PROJECT_OPT_OUTS } from '../targets/opt-outs.js';
@@ -83,7 +83,7 @@ test('the notice names the gates and stays one frame', () => {
   const text = composeDivergence(readManifest(root), evaluateHarness(root, readManifest(root)));
   assert.match(text, /gitmoji/);
   assert.match(text, /heavy/);
-  assert.match(text, /github:aguerrave\/rsc-harness#v4\.1\.7-aguerrave\.4 rsc sync/);
+  assert.match(text, /github:aguerrave\/rsc-harness#v4\.2\.1-aguerrave\.1 rsc sync/);
   const frames = text.split('\n').filter((l) => /^=+ ?(rsc)? ?=+$/.test(l.trim()));
   assert.equal(frames.length, 2, `one opening frame and one closing frame, got: ${frames.join(' | ')}`);
 });

@@ -1,7 +1,7 @@
 import { test, before } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, statSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { tmpdir } from './helpers/scratch.js';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
@@ -50,7 +50,7 @@ function sessionStart(sessionId) {
 
 test('9c · the accept command pins the exact version that produced the plan', () => {
   const line = preview.split('\n').find((l) => l.startsWith('Accept exactly this plan:'));
-  assert.ok(line.includes('npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc onboard'), line);
+  assert.ok(line.includes('npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc onboard'), line);
   assert.ok(!line.includes('@latest'), line);
 });
 

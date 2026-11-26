@@ -150,10 +150,10 @@ The brand study's do/don't word lists EXTEND this list per project — always ap
 ## Banned phrases gate (before you deliver)
 
 The project's forbidden phrases are enforced, not suggested. Before handing over copy meant to be
-published, write it to a scratch file and run `npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc copy check <file>`. On
+published, write it to a scratch file and run `npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc copy check <file>`. On
 `RSC_COPY_VIOLATION`, rewrite and check again. A negation still counts ("this is not X" uses X), so
 say what it is instead. When the person states a new ban, record it in
-`02-DOCS/wiki/brand/voice-guide.md` under `## Never use`, one phrase per bullet (`word*` also covers
+`02-DOCS/wiki/brand/voice.md` under `## Never use`, one phrase per bullet (`word*` also covers
 its derivatives). In Claude Code a Stop hook runs the same check on your final answer.
 
 ## Anti-patterns

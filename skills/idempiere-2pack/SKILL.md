@@ -19,6 +19,13 @@ Un 2Pack es un zip con metadatos del diccionario (AD) y, a veces, datos. El cód
 - No incluyas registros de System que el core ya trae.
 - Separa diccionario y datos de tenant (impuestos, listas, configuración de un cliente). Los datos van en su propio paquete y solo para el tenant que corresponde.
 
+## Formato y versión del destino
+
+- Nuestro destino de trabajo es iDempiere 13; la comunidad desarrolla 14. Las novedades de 14 son seguimiento, no evidencia de un ambiente propio desplegado. Comprueba cada cambio contra el core 13 real.
+- La rama release-13 revisada en `0d06b456ac6da99db171626822f901772686038d` admite XML, JSON y YAML (`.json`, `.yaml`, `.yml`) mediante serializadores por formato. Comprueba que ese cambio esté en el core instalado antes de exportar/importar un formato nuevo.
+- Un servidor 13 anterior a ese cambio puede requerir XML aunque la rama comunitaria 14 acepte JSON/YAML. Conserva el mismo orden incremental, UUID y separación de tenant cualquiera que sea la serialización.
+- Revisa `IPackSerializer`, PackIn y PackOut del destino cuando adaptes extensiones. No asumas que un handler SAX personalizado implementa también JSON/YAML.
+
 ## Al importar (PackIn)
 
 - Respaldo verificable antes, sobre todo en un servidor compartido.

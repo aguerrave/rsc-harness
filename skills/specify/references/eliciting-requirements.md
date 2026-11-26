@@ -85,9 +85,9 @@ Phrase by register:
   > "Expired-link recovery in scope, or defer?"
 
 Always: emit the round → wait → record each answer in its section → confirm it
-→ recompute the frontier. The thing to avoid was never two questions in
-one message; it was ten questions whose answers depend on each other, which is
-what crossing a dependency produces.
+→ recompute the frontier. Two independent questions in one message are
+fine; avoid questions whose answers depend on each other, which is what
+crossing a dependency produces.
 
 ## Turning answers into testable criteria
 
@@ -109,7 +109,7 @@ something `clarify` can validate instead of re-ask.
 ## When to stop
 
 Stop when the frontier is empty: every branch visited, nothing left silently
-assumed. Then run the exit gate (`npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc spec gate <path>`) on the written
+assumed. Then run the exit gate (`npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc spec gate <path>`) on the written
 file — the bound is a property of the artifact, not of your confidence.
 Lingering unknowns are fine, and belong in *Points to clarify*, typed. Over-asking to feel thorough is itself an anti-pattern: it burns the
 user's patience and pushes them to rubber-stamp answers they haven't thought

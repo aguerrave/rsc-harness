@@ -1,9 +1,9 @@
 # Recommend Skills — the skill map, sample printouts & the "siempre 3 opciones" pattern
 
-Phase 3 detail. Map discovery to individual rsc skills, print the exact
-`npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc add` commands, and run the requirements-first 3-option decision pattern
-for any significant choice. A skill **cannot install anything** — it recommends
-and prints commands the user runs.
+Phase 3 detail. Map discovery to individual rsc skills, propose the exact
+`npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc add` commands, and run the requirements-first 3-option decision pattern
+for any significant choice. With a terminal, run them yourself after a one-word
+confirm; only without a shell, print them for the user to run.
 
 ## The skill map
 
@@ -27,52 +27,52 @@ usually does NOT want `fastapi`/`nextjs` unless they're also building software.
 
 ## What to print
 
-One `npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc add` line per recommendation (or batch them on one line), each with
+One `npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc add` line per recommendation (or batch them on one line), each with
 its *why* in the user's language and register.
 
 ```text
-npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc add <skill> [<skill> ...]
+npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc add <skill> [<skill> ...]
 ```
 
 ### Sample printout — software, full-stack web app with marketing
 
 ```text
 Based on what you described (a web app with a backend, a Next.js UI, a landing
-page, and you want to ship it securely), install these:
+page, and you want to ship it securely), I'll install these:
 
-npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc add harness        # the control plane — scaffolds and governs the workspace
-npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc add fastapi postgresdb   # the API and the database
-npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc add nextjs design  # the web UI people see
-npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc add marketing      # the words for your landing page
-npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc add security-audit deployment   # ship it safely
+npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc add harness        # the control plane — scaffolds and governs the workspace
+npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc add fastapi postgresdb   # the API and the database
+npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc add nextjs design  # the web UI people see
+npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc add marketing      # the words for your landing page
+npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc add security-audit deployment   # ship it safely
 
-Once they're installed, run the harness skill and I'll build the project structure.
+Say yes and I'll install them, then build the project structure.
 ```
 
 ### Sample printout — non-code harness, running an agency's operations
 
 ```text
 You're organizing how your agency runs — client emails, contracts, invoicing,
-and you want it all findable. That's a non-code harness; install:
+and you want it all findable. That's a non-code harness; I'll install:
 
-npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc add harness        # your 01-TOOLS (connections) + 02-DOCS (your second brain)
-npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc add security-audit deployment   # connect email, payments, drive — and keep credentials safe
-npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc add marketing      # for the proposals, decks and copy you send clients
+npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc add harness        # your 01-TOOLS (connections) + 02-DOCS (your second brain)
+npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc add security-audit deployment   # connect email, payments, drive — and keep credentials safe
+npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc add marketing      # for the proposals, decks and copy you send clients
 
-Once installed, run the harness skill and I'll set up the structure that holds it all.
+Say yes and I'll install them, then set up the structure that holds it all.
 ```
 
 ### Sample printout — greenfield AI agent
 
 ```text
-You want an AI agent that answers questions over your own documents. Install:
+You want an AI agent that answers questions over your own documents. I'll install:
 
-npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc add harness            # the control plane
-npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc add building-agents    # agent loops, tools, RAG
-npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc add fastapi postgresdb # an API + database to serve it
-npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc add security-audit deployment   # ship it safely
+npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc add harness            # the control plane
+npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc add building-agents    # agent loops, tools, RAG
+npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc add fastapi postgresdb # an API + database to serve it
+npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc add security-audit deployment   # ship it safely
 
-Then run the harness skill.
+Say yes and I'll install them and set up the workspace.
 ```
 
 ## The "siempre 3 opciones" decision pattern

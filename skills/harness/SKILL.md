@@ -28,7 +28,7 @@ The **harness** is the control plane of a workspace. A workspace need not be cod
   inside a folder the user maintains is copied, and consolidating that folder needs explicit consent.
 
   **When the person hands you a file** ("cómete este fichero", "guárdalo en la documentación",
-  "ingest this"): run `npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc ingest <file> --topic <topic>`. It moves the file into
+  "ingest this"): run `npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc ingest <file> --topic <topic>`. It moves the file into
   `02-DOCS/raw/<topic>/` only after the copy is verified, and records it in `wiki/.ingested.json`.
   Never move or rename that raw copy afterwards: the ledger points at it. Then compile from the raw copy
   into `wiki/` (update before create, cross-links, `index.md`, `log.md`) and say in one line where it
@@ -50,8 +50,9 @@ The **harness** is the control plane of a workspace. A workspace need not be cod
 
   It compounds on its own: every Ingest, Sweep and Query triggers a Maintenance Pass (lint, score
   recomputation, gap detection, Related sweep), a Micro-Improve runs every N interactions, and Deep
-  Improve runs on request or on the daily schedule (`references/daily-curation-automation.md` — on
-  Claude Code, wire it via the `schedule` skill). Protocol → `references/wiki-protocol.md`;
+  Improve runs on request or on a weekly schedule, and a daily curation pass keeps the inbox and links
+  current (`references/daily-curation-automation.md` — on Claude Code, wire both via the `schedule`
+  skill). Protocol → `references/wiki-protocol.md`;
   formats → `references/ingest-formats.md`; capture → `references/wiki-worklog-template.md`;
   vault → `references/obsidian-scaffolding.md`.
 - **The Knowledge map** — the `## Knowledge map` section of the root `CLAUDE.md` that indexes the wiki (including the `harness/` topic) and is read by every other skill before it works in its area.
@@ -255,10 +256,10 @@ Print a final report:
 
 Once the structure stands, make sure the workspace has the rsc skills its stack and goals call for — detection here, not just at `init`:
 
-1. **Detect → propose.** From the detected stacks/providers and the user's goals in `02-DOCS/wiki/harness/`, build a shortlist. Ask the CLI if unsure: `npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc consult "<stack + goal>"`. (Map e.g. detected Stripe→`stripe`, Postgres→`postgresdb`, Next→`nextjs`+`design`, a company/ops focus→`finance-ops`/`invoicing`/`gdpr-privacy`…)
+1. **Detect → propose.** From the detected stacks/providers and the user's goals in `02-DOCS/wiki/harness/`, build a shortlist. Ask the CLI if unsure: `npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc consult "<stack + goal>"`. (Map e.g. detected Stripe→`stripe`, Postgres→`postgresdb`, Next→`nextjs`+`design`, a company/ops focus→`finance-ops`/`invoicing`/`gdpr-privacy`…)
 2. **Confirm, then install yourself.** Show the shortlist with a one-line *why* each (in their register), get a one-word confirm, and run it via Bash — installing writes to their environment, so always confirm first:
    ```bash
-   npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc add <skill> [<skill> ...]
+   npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc add <skill> [<skill> ...]
    ```
    Can't run a shell? Print the exact command for another terminal tab.
 3. **Flag the new session.** New skills load at session start — tell the user to open a **new tab/session** (or reload Cursor/Codex/Gemini) in this folder for them to activate. Log the installed set in `02-DOCS/wiki/harness/decisions.md`.
@@ -272,7 +273,7 @@ a row per wiki article, appended by many skills, forever.
 
 **The rule:** the **full** Knowledge map lives in `02-DOCS/wiki/index.md` (loaded on demand, grows
 freely). Root `CLAUDE.md`'s `## Knowledge map` is a **short pointer** — only the read-first entries
-(`harness/user-profile.md`, `sdd/constitution.md`) plus "full index → `02-DOCS/wiki/index.md`".
+(`harness/user-profile.md`, `harness/decisions.md`, and `sdd/constitution.md` when it exists) plus "full index → `02-DOCS/wiki/index.md`".
 
 **Offload when it bloats (a move, never a trim — no info lost):** when `CLAUDE.md` passes ~200 lines
 (the SessionStart hook nudges you) or its `## Knowledge map` has grown past the read-first entries:

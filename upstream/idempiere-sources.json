@@ -5,23 +5,25 @@
       "id": "idempiere-core",
       "repo": "https://github.com/idempiere/idempiere.git",
       "branch": "master",
-      "pinned": "596d5c6ed62ebae471de4ae40f015cc2b5d0a9d1",
+      "pinned": "a50652dc08ff31d4ff371c660bd7cc2a5ab5d52e",
       "paths": [
         "AGENTS.md",
         ".agents/skills"
       ],
       "license": "GPL-2.0",
-      "use": "Rules re-expressed in idempiere-plugins and idempiere-integration-test. Its skills target core contribution and are not imported.",
+      "use": "Rules re-expressed in idempiere-plugins and idempiere-integration-test. Its skills target core contribution and are not imported. Latest reviewed HEAD: no changes in tracked AGENTS/skills paths.",
       "tracks": [
         "idempiere-plugins",
         "idempiere-integration-test"
-      ]
+      ],
+      "projectTarget": "13",
+      "communityDevelopment": "14"
     },
     {
       "id": "idempiere-core-release-13",
       "repo": "https://github.com/idempiere/idempiere.git",
       "branch": "release-13",
-      "pinned": "39b9b80be7e7320f9de7ae3d12809e5b7bc6dea4",
+      "pinned": "0d06b456ac6da99db171626822f901772686038d",
       "paths": [
         "org.adempiere.pipo/src/org/adempiere/pipo2",
         "org.idempiere.test/src/org/idempiere/test/DictionaryIDs.java",
@@ -33,7 +35,9 @@
         "idempiere-2pack",
         "idempiere-integration-test",
         "idempiere-freemarker-print-template"
-      ]
+      ],
+      "projectTarget": "13",
+      "communityDevelopment": "14"
     },
     {
       "id": "hengsin-skills",
@@ -45,7 +49,9 @@
       ],
       "license": null,
       "use": "Plugin skills. Not imported until the repository has a license.",
-      "tracks": []
+      "tracks": [],
+      "projectTarget": "13",
+      "communityDevelopment": "14"
     },
     {
       "id": "hengsin-examples",
@@ -63,36 +69,45 @@
         "idempiere-integration-test",
         "idempiere-jasper-report-bundle",
         "idempiere-osgi-framework-listener"
-      ]
+      ],
+      "projectTarget": "13",
+      "communityDevelopment": "14"
     },
     {
       "id": "carl0gonzalez-skills",
       "repo": "https://github.com/Carl0gonzalez/AI-Skills-Idempiere.git",
       "branch": "main",
-      "pinned": "805de2b3891b19f174454807fabceab0651bd0e6",
+      "pinned": "8a12d2af48c0560cb7fd02d706f093f45e13c0cc",
       "paths": [
-        "."
+        "idempiere-13/idempiere-plugin-compiler",
+        "idempiere-13/jenkinsfile-developer",
+        "idempiere-14/idempiere-plugin-compiler",
+        "idempiere-14/jenkinsfile-developer"
       ],
       "license": "MIT",
-      "use": "Adapted to native (Docker-free) builds; generate_readme.py.template keeps its MIT notice.",
+      "use": "Adapted to native (Docker-free) builds; generate_readme.py.template keeps its MIT notice. Reviewed source paths unchanged for compiler/Jenkins. Project target13; track14 only as community development.",
       "tracks": [
         "idempiere-plugin-compiler",
         "idempiere-jenkinsfile-developer"
-      ]
+      ],
+      "projectTarget": "13",
+      "communityDevelopment": "14"
     },
     {
       "id": "muriloht-print-template",
       "repo": "https://github.com/muriloht/idempiere-print-template.git",
       "branch": "main",
-      "pinned": "bdbf350355da6becf85e92ffe1eead41b937bb6a",
+      "pinned": "b078989284cfafe6cc00a6ad5bd268d49f75061a",
       "paths": [
         "."
       ],
-      "license": null,
-      "use": "The FreeMarker renderer the skill targets. Nothing copied; the example template is our own.",
+      "license": "GPL-2.0-or-later",
+      "use": "Source-referenced only; no renderer code copied. Current beta declares iDempiere14; 13 requires an independently verified revision/backport. Review tenant/role guards, limits, language and dictionary resolution.",
       "tracks": [
         "idempiere-freemarker-print-template"
-      ]
+      ],
+      "projectTarget": "13",
+      "communityDevelopment": "14"
     }
   ]
 }

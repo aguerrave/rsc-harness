@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, chmodSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { tmpdir } from 'node:os';
+import { tmpdir } from './helpers/scratch.js';
 import { applyInstall } from '../scripts/install-apply.js';
 
 const text = (root, p) => readFileSync(join(root, p), 'utf8');
@@ -21,13 +21,13 @@ test('installed CLI is preferred in operational instructions; version pins and u
   const options = { cwd: root, target: 'claude', skillIds: ['suggest', 'implement'], policy: { baseAgents: false, memory: false, codeHooks: false } };
   await applyInstall(options);
   assert.match(text(root, '.rsc/skills/implement/SKILL.md'), /`rsc risk/);
-  assert.doesNotMatch(text(root, '.rsc/skills/implement/SKILL.md'), /npx --yes --package=github:aguerrave\/rsc-harness#v4\.1\.7-aguerrave\.4 rsc risk/);
+  assert.doesNotMatch(text(root, '.rsc/skills/implement/SKILL.md'), /npx --yes --package=github:aguerrave\/rsc-harness#v4\.2\.1-aguerrave\.1 rsc risk/);
   assert.match(text(root, '.rsc/skills/suggest/SKILL.md'), /rsc@<catalogVersion/);
   assert.deepEqual(JSON.parse(text(root, '.claude/settings.json')).permissions, permissions);
   // Same-version sync notices the CLI disappeared and restores the runnable fallback.
   rmSync(exe);
   await applyInstall(options);
-  assert.match(text(root, '.rsc/skills/implement/SKILL.md'), /npx --yes --package=github:aguerrave\/rsc-harness#v4\.1\.7-aguerrave\.4 rsc risk/);
+  assert.match(text(root, '.rsc/skills/implement/SKILL.md'), /npx --yes --package=github:aguerrave\/rsc-harness#v4\.2\.1-aguerrave\.1 rsc risk/);
   assert.deepEqual(JSON.parse(text(root, '.claude/settings.json')).permissions, permissions);
 });
 

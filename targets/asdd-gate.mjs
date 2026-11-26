@@ -327,6 +327,18 @@ function panelSize(root, slugs, stillValid = () => true) {
   return best;
 }
 
+// A linked checkout owns its spec and ledger, just as the review CLI owns its HEAD.
+// Independent child repositories still use their supervising workspace's evidence.
+function reviewEvidenceRoot(workspace, repo) {
+  if (workspace === repo) return repo;
+  const commonDir = (dir) => {
+    const path = git(dir, 'rev-parse', '--git-common-dir')?.trim();
+    return path ? resolve(dir, path) : null;
+  };
+  const shared = commonDir(workspace);
+  return shared && shared === commonDir(repo) ? repo : workspace;
+}
+
 /**
  * null when the command may go ahead; the denial text (with its way out, P6) when it may not.
  * `lib` carries the sibling modules so tests and the hook load them the same way.
@@ -424,7 +436,8 @@ export function branchCheck(
     (c) => c !== 'default' && c !== 'docs',
   );
   if (tierTwo.length && tierTwo.every((c) => c === 'harness')) return null;
-  const specs = linkedSpecs(root, branch, specCompleteness, cfg);
+  const evidence = reviewEvidenceRoot(root, repo);
+  const specs = linkedSpecs(evidence, branch, specCompleteness, cfg);
   const passing = specs.filter((s) => s.ok);
   if (passing.length) {
     if (cfg.asddGate?.require === 'spec') return null;
@@ -432,16 +445,24 @@ export function branchCheck(
     // by default), recorded against one of its linked specs in the review ledger.
     const required = sello.lensesRequired(2, cfg);
     const slugs = passing.map((s) => s.path.split('/').pop().slice(0, -3));
-    const best = panelSize(root, slugs, (sha) =>
+    const best = panelSize(evidence, slugs, (sha) =>
       reviewedStill(repo, sha, trunk, sello, cfg, tip || 'HEAD'),
     );
     if (best >= required) return null;
+    // A child repo keeps its evidence in the workspace; the panel must name the child's commit.
+    // Forward slashes, and single quotes around anything unusual: the line is meant to be pasted
+    // into a shell, and a directory named after a branch may hold `$()`, `;` or a backtick.
+    const at = relative(evidence, repo).split('\\').join('/');
+    const repoFlag =
+      evidence === repo
+        ? ''
+        : ` --repo ${/^[\w./-]+$/.test(at) ? at : `'${at.replace(/'/g, "'\\''")}'`}`;
     return (
       `Branch "${branch}" is risk tier 2 and its spec passes, but no review panel of ${required} lens(es) is recorded for it` +
       `${best ? ` (largest still valid: ${best})` : ''}. Tier 2 is reviewed by the full panel, not by one reviewer, and a panel covers ` +
       'the commit it was recorded on: code committed after it needs the panel again (the record is self-attested, like the sello). ' +
       `Recover: run the ${required} fresh-context refuters (correctness, security, tests) on the branch, then record it — ` +
-      `\`npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc review ledger panel ${slugs[0]}/closing --lenses correctness,security,tests\` — and push again. ` +
+      `\`npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc review ledger panel ${slugs[0]}/closing --lenses correctness,security,tests${repoFlag}\` (run from ${evidence === repo ? 'the repository' : 'the workspace root'}) — and push again. ` +
       'To turn this gate off for the project: create `.rsc/.no-asdd-gate`.'
     );
   }
@@ -458,7 +479,7 @@ export function branchCheck(
     `Branch "${branch}" is risk tier 2 (${why || 'tier 2'}): tier 2 is ASDD work, and it does not leave this machine without an approved spec. ` +
     found +
     'Recover: write the spec with the `specify` skill (the four questions: what the user can do, what result they get, what it must respect, how it proves it; ' +
-    `plus out of scope), put \`branch: ${branch}\` in its frontmatter, check it with \`npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc spec gate <spec>\`, and push again. ` +
+    `plus out of scope), put \`branch: ${branch}\` in its frontmatter, check it with \`npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc spec gate <spec>\`, and push again. ` +
     'Anything decided without the person goes to the decision queue as review-after. To turn this gate off for the project: create `.rsc/.no-asdd-gate`.'
   );
 }

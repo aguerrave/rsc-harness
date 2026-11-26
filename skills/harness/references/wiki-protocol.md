@@ -528,7 +528,7 @@ Un-ingested = path absent OR hash changed. `inbox/` files still move to
   into `raw/` after a verified ingest (the repo stays clean); files nested in a
   user-maintained folder are **copied** and consolidation is proposed with consent.
   A move never precedes the original being safely written to `raw/`: use
-  `npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc ingest <file>`, which verifies the copy by hash before removing the original.
+  `npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc ingest <file>`, which verifies the copy by hash before removing the original.
 - **Never delete.** The original is relocated into `raw/`, never destroyed.
   Removing an emptied/redundant folder is quoted-consent only.
 - **Ambiguity is proposed, not grabbed.**
@@ -788,7 +788,8 @@ doing anything but dropping files.
 ### Knowledge Gaps log — format
 
 `wiki/gaps.md` accumulates wanted-but-missing topics. Append-only; gaps get
-flagged `[FILLED YYYY-MM-DD]` when addressed, never deleted.
+flagged `[FILLED YYYY-MM-DD]` when addressed. Open gaps are never deleted; the only
+removal is Deep Improve's compaction of `[FILLED]` entries older than 90 days.
 
 ```
 # Knowledge Gaps

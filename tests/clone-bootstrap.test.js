@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync, copyFileSync, symlinkSync, realpathSync, existsSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { tmpdir } from './helpers/scratch.js';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -220,7 +220,7 @@ test('AC#1/#21 — an unmounted clone gets the offer, and it names the exact pac
     wiredCommands(root).find((c) => c.event === 'SessionStart').command,
     root,
   );
-  assert.ok(stdout.includes('github:aguerrave/rsc-harness#v4.1.7-aguerrave.4'), `the offer must name what would be installed; got:\n${stdout}`);
+  assert.ok(stdout.includes('github:aguerrave/rsc-harness#v4.2.1-aguerrave.1'), `the offer must name what would be installed; got:\n${stdout}`);
   assert.ok(/not built on this machine/i.test(stdout), 'the offer must name the symptom');
   assert.ok(stdout.includes('sync'), 'the offer must carry its own way out (P6)');
 });
@@ -266,7 +266,7 @@ test('AC#6 — the offer tells you to install the PINNED version, never a floati
   const offer = composeOffer({ state: 'declared', skills: ['orient'], own: [], catalogVersion: '1.3.6', targets: [] });
   assert.match(
     offer.text,
-    /github:aguerrave\/rsc-harness#v4\.1\.7-aguerrave\.4 rsc sync/,
+    /github:aguerrave\/rsc-harness#v4\.2\.1-aguerrave\.1 rsc sync/,
     'the command a person runs must carry the pin; a bare `npx @ericrisco/rsc` resolves to latest',
   );
   assert.doesNotMatch(offer.text, /npx @ericrisco\/rsc@latest/, 'the offer must never send a clone to latest');
@@ -279,7 +279,7 @@ test('AC#6 — the offer tells you to install the PINNED version, never a floati
 
 test('AC#6 — a newer release existing changes nothing about what the offer asks for', () => {
   const older = composeOffer({ state: 'declared', skills: ['orient'], own: [], catalogVersion: '1.2.2', targets: [] });
-  assert.match(older.text, /#v4\.1\.7-aguerrave\.4/, 'the fork release remains pinned independently of historical upstream receipts');
+  assert.match(older.text, /#v4\.2\.1-aguerrave\.1/, 'the fork release remains pinned independently of historical upstream receipts');
   assert.doesNotMatch(older.text.split('\n').find((line) => line.trim().startsWith('npx ')), /@latest/, 'the executable command must never float');
 });
 
@@ -401,7 +401,7 @@ test('AC#7 — a manifest that arrived by git pull and no longer matches is anno
   const { stdout } = runBootstrap(root, 'announce', join(root, '.rsc', 'probe.mjs'));
   assert.match(stdout, /verify/, 'the skills that are declared and missing must be named');
   assert.match(stdout, /ship/, 'all of them, not just the first');
-  assert.match(stdout, /github:aguerrave\/rsc-harness#v4\.1\.7-aguerrave\.4 rsc sync/, 'converging uses the pinned version, like building does');
+  assert.match(stdout, /github:aguerrave\/rsc-harness#v4\.2\.1-aguerrave\.1 rsc sync/, 'converging uses the pinned version, like building does');
   assert.match(stdout, /DELEGATE SPOKE/, 'a harness that works must keep working while it is out of date');
 });
 
@@ -432,10 +432,10 @@ test('AC#14 — a missing own skill is named as the team\'s, and never offered f
   );
 });
 
-test('AC#16/#17 — a protected action reminds once more, and only once more', () => {
+for (const tool of ['Bash', 'PowerShell']) test(`AC#16/#17 — a protected ${tool} action reminds only once`, () => {
   const { root } = clonedWorkspace();
   const target = join(root, '.rsc', 'danger-guard.mjs');
-  const shellCall = JSON.stringify({ tool_name: 'Bash', tool_input: { command: 'git commit -m "x"' } });
+  const shellCall = JSON.stringify({ tool_name: tool, tool_input: { command: 'git commit -m "x"' } });
   const call = () => spawnSync('node', [join(root, '.claude', 'rsc-bootstrap.mjs'), 'guard', root, target], {
     cwd: root, input: shellCall, encoding: 'utf8',
   }).stdout ?? '';

@@ -135,7 +135,7 @@ The tell: if the ask is **the system that decides what gets made, when, and how 
 ## Banned phrases gate (before you deliver)
 
 The project's forbidden phrases are enforced, not suggested. Before handing over copy meant to be
-published, write it to a scratch file and run `npx --yes --package=github:aguerrave/rsc-harness#v4.1.7-aguerrave.4 rsc copy check <file>`. On
+published, write it to a scratch file and run `npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc copy check <file>`. On
 `RSC_COPY_VIOLATION`, rewrite and check again. A negation still counts ("this is not X" uses X), so
 say what it is instead. When the person states a new ban, record it in
 `02-DOCS/wiki/brand/voice-guide.md` under `## Never use`, one phrase per bullet (`word*` also covers
@@ -154,7 +154,7 @@ its derivatives). In Claude Code a Stop hook runs the same check on your final a
 | 100%-planned, zero slack | can't react to anything timely | leave 20–30% of slots open |
 | Net-new only, never updating | discards highest-ROI winners | budget 15–25% capacity for updates |
 | Copy-paste cross-posting | each channel punishes non-native content | reformat per channel (`references/atomization.md`) |
-| >7 pillars | effort scatters, no theme compounds | hold to 4–6 |
+| >6 pillars | effort scatters, no theme compounds | hold to 4–6 |
 
 ## Verify
 
