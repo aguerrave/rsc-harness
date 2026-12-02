@@ -2,11 +2,11 @@
 
 Origen: https://github.com/aguerrave/rsc-harness
 Upstream: https://github.com/ericrisco/rsc-harness
-Base: v4.2.1. Fork anterior: v4.1.7-aguerrave.4 sobre v4.1.7.
-Versión propia: 4.2.1-aguerrave.1. Referencia de distribución: v4.2.1-aguerrave.1.
+Base: v4.2.2 (0cabf43f38e0a1aca4aadfd2b28bc85ab8c49dc3). Fork anterior: v4.2.1-aguerrave.1.
+Versión propia: 4.2.2-aguerrave.1. Referencia de distribución: v4.2.2-aguerrave.1.
 
 ## Instalar o sincronizar
-`npx --yes --package=github:aguerrave/rsc-harness#v4.2.1-aguerrave.1 rsc sync --target claude,codex,cursor`
+`npx --yes --package=github:aguerrave/rsc-harness#v4.2.2-aguerrave.1 rsc sync --target claude,codex,cursor`
 
 ## Skills propias
 - idempiere-implementation: implantación contractual y funcional.
@@ -37,3 +37,10 @@ GitHub SSH usa git-aguerrave para publicar como aguerrave. No se guardan claves 
 
 ## Revisión de mantenimiento 2026-11-26
 Base upstream4.2.1; empaquetado incluye upstream/idempiere-sources.json para que el comprobador instalado funcione. Fuentes revisadas y pins actualizados; compilador/Jenkins sin cambios en sus rutas revisadas. Nuestro destino es13;14esdesarrollocomunitario. 2Pack documenta JSON/YAML condicionado al core real. FreeMarker distingue interfaces disponibles en13 de motor beta actual orientadoa14; nunca transferir evidencia entre ambientes. Las pruebas de skills son de contratos/documentación, no despliegues ERP.
+
+## Revisión de mantenimiento 2026-12-01
+
+- rsc-harness v4.2.2 actualiza la URL de comprobación de MiniMax China. Se revisó el cambio en el diff local. El paquete del fork incluye `upstream/idempiere-sources.json` y `FORK.md`.
+- iDempiere 13 sigue siendo el destino del proyecto. El pin de `release-13` sigue en `0d06b456`. Las ramas fijadas de hengsin-skills (`a7ec5db8`), hengsin-examples (`3ce46a29`), carl0gonzalez-skills (`8a12d2af`) y muriloht-print-template (`b0789892`) coinciden con sus pins en la caché local. Se mantienen las decisiones de licencia y reutilización.
+- iDempiere 14 (desarrollo comunitario). La revisión de `a50652dc..5228e70c` no mostró cambios en `AGENTS.md`, `.agents/skills` ni en los archivos de licencia. El pin de seguimiento de `master` avanza como revisado sin impacto en las skills. El rango incluye cambios comunitarios de 2Pack, impresión, Redis y arranque fuera de esas rutas. La caché carece de blobs para revisar el diff de implementación de 2Pack comunitario. No se incorporó ninguna capacidad de ese rango a las skills.
+- Se conservaron los scripts y las definiciones de hooks. Las referencias a la versión anterior que están incrustadas en esos scripts se conservan hasta su revisión por separado.
