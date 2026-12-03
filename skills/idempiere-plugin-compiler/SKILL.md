@@ -54,3 +54,10 @@ plugins depend on each other, use the repository's documented multi-plugin build
 Return the exact command run and the directory it ran in, the result (the Maven
 or Tycho summary, or the first real error with the file and line), and every
 generated JAR with its path, size and modification time.
+
+## Provenance
+
+Local guidance maintained by aguerrave. Project target13; community14 is development, not a certified deployment.
+- Source reference: https://github.com/Carl0gonzalez/AI-Skills-Idempiere/tree/8a12d2af48c0560cb7fd02d706f093f45e13c0cc (MIT).
+
+- Distributed attribution: `references/LICENSE-Carlo-MIT.txt`.

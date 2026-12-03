@@ -73,3 +73,14 @@ selection (PDF pages, HTML page breaks). Do not mix the two modes in one templat
 
 The `.ftlh` written, the mode, the `AD_PrintTemplate` registration, any manifest
 change, the core version verified and how, and whether a real render was done.
+
+## Provenance
+
+Local guidance maintained by aguerrave. Project target13; community14 is development, not a certified deployment.
+- Source reference: https://github.com/idempiere/idempiere/tree/0d06b456ac6da99db171626822f901772686038d (GPL-2.0).
+- Source reference: https://github.com/muriloht/idempiere-print-template/tree/b078989284cfafe6cc00a6ad5bd268d49f75061a (GPL-2.0-or-later).
+- Asset lineage: `references/provenance.md`.
+
+## Enabled state for project13
+
+The reviewed renderer revision declares14 and is incompatible with13 bundle requirements. This engine-backed capability is NOT ENABLED for project13 and is NOT CERTIFIED. A standalone FreeMarker template/library test does not enable the ERP renderer. Only an explicitly reviewed compatible13 revision/backport plus native13 acceptance can change this state; never relax14 bounds to pretend compatibility.

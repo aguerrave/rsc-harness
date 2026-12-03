@@ -18,3 +18,7 @@ Registra artefacto, SHA-256, revisión fuente y versión; comprueba dependencias
 Tras instalar verifica estado de bundle y servicios, logs acotados al momento de instalación, cada paquete incremental y objetos de diccionario necesarios. Prueba los recorridos relevantes con datos identificables. Los servicios pueden tener un /tmp privado: usa una ruta explícita accesible al usuario del servicio.
 
 Usa credenciales externas al repositorio. Distingue prueba aislada, prueba funcional y puesta en producción. Registra las limitaciones y la limpieza de datos; documentos completados pueden requerir anulación y reversos en vez de borrado.
+
+## Provenance
+
+Local guidance maintained by aguerrave. Project target13; community14 is development, not a certified deployment.

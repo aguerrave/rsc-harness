@@ -25,7 +25,10 @@
     "test": "node --test",
     "coverage": "c8 --reporter=text node --test",
     "version": "npm run manifest && git add manifest.json",
-    "prepublishOnly": "npm run manifest && npm run validate && npm run drift:check && npm run originality:check"
+    "prepublishOnly": "npm run manifest && npm run validate && npm run drift:check && npm run originality:check && npm run idempiere:check",
+    "idempiere:check": "node scripts/idempiere-provenance.js",
+    "idempiere:acceptance": "node scripts/idempiere-acceptance.js",
+    "idempiere:test-deps": "python3 scripts/idempiere-test-deps.py --check"
   },
   "dependencies": {
     "@iarna/toml": "^2.2.5",
@@ -43,7 +46,15 @@
     "!**/__pycache__/**",
     "!**/*.pyc",
     "upstream/idempiere-sources.json",
-    "FORK.md"
+    "FORK.md",
+    "licenses",
+    "THIRD_PARTY_NOTICES.md",
+    "upstream/idempiere-provenance.json",
+    "upstream/idempiere-acceptance.json",
+    "upstream/idempiere13-package-detail-evidence.json",
+    "upstream/idempiere-semantic-receipts.json",
+    "upstream/idempiere-test-dependencies.json",
+    "upstream/idempiere-test-dependencies-config.example.json"
   ],
   "keywords": [
     "agent-skills",
@@ -58,7 +69,7 @@
     "skills",
     "ai"
   ],
-  "license": "MIT",
+  "license": "MIT AND GPL-2.0-or-later",
   "author": "Eric Risco",
   "homepage": "https://github.com/ericrisco/rsc-harness#readme",
   "repository": {
@@ -106,7 +117,7 @@
     },
     {
       "fixedIn": "2.0.18",
-      "symptom": "Onboarding silently replaced a skill you wrote yourself that had the same name as one of rsc's (review, plan, debug\u2026)"
+      "symptom": "Onboarding silently replaced a skill you wrote yourself that had the same name as one of rsc's (review, plan, debug…)"
     },
     {
       "fixedIn": "2.0.19",

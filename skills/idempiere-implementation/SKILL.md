@@ -16,3 +16,7 @@ Para cada entrega identifica: entrada necesaria, responsable, resultado verifica
 La migración necesita mapeo, reconciliación de totales, integridad referencial y ensayo repetible antes del corte. La formación necesita recorrido por rol y validación con usuarios. La puesta en producción necesita respaldo verificable, restauración ensayada, ventana y responsables.
 
 No guardes credenciales ni datos personales de clientes en documentación compartida. Para operaciones concretas usa idempiere-deployment o idempiere-plugins; aplica el carril del proyecto sin reiniciar el onboarding.
+
+## Provenance
+
+Local guidance maintained by aguerrave. Project target13; community14 is development, not a certified deployment.

@@ -53,3 +53,10 @@ silently at run time.
 The prefix chosen and why, the files added, the manifest and `build.properties`
 changes, and what was verified (JAR contents, 2Pack applied, report run) versus
 left to the user.
+
+## Provenance
+
+Local guidance maintained by aguerrave. Project target13; community14 is development, not a certified deployment.
+- Source reference: https://github.com/hengsin/idempiere-examples/tree/3ce46a29af188be84f538f822bd0acc7d5914265 (GPL-2.0 (per-file headers; no repository LICENSE)).
+- Asset lineage: `references/provenance.md`.
+- Distributed license: `references/LICENSE-GPL-2.0.txt`.

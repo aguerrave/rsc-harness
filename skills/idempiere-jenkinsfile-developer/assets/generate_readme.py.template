@@ -1,91 +1,87 @@
+# SPDX-License-Identifier: MIT
+# MIT License
+#
+# Copyright (c) 2026 Carlo González
+#
+# Permission is hereby granted, free of charge, to any person obtaining a copy
+# of this software and associated documentation files (the "Software"), to deal
+# in the Software without restriction, including without limitation the rights
+# to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+# copies of the Software, and to permit persons to whom the Software is
+# furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included in all
+# copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+# IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+# AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+# OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+# SOFTWARE.
 # Adapted from Carl0gonzalez/AI-Skills-Idempiere (idempiere-12/jenkinsfile-developer).
 # Copyright (c) 2026 Carlo González. MIT License:
-# https://github.com/Carl0gonzalez/AI-Skills-Idempiere/blob/main/LICENSE
-import sys, re
+# https://github.com/Carl0gonzalez/AI-Skills-Idempiere/blob/8a12d2af48c0560cb7fd02d706f093f45e13c0cc/LICENSE
+import sys, re, html
+from urllib.parse import urlsplit, unquote
+
+def safe_url(value):
+    value = html.unescape(unquote(value)).strip()
+    if any(ord(c) < 33 for c in value) or value.startswith(("//", "\\")):
+        return None
+    if urlsplit(value).scheme.lower() not in ("", "http", "https", "mailto"):
+        return None
+    return value
+
+def inline(text):
+    result, position = [], 0
+    for token in re.finditer(r"(`[^`]*`|\[([^\]]+)\]\(([^)]*)\)|\*\*([^*]+)\*\*)", text):
+        result.append(html.escape(text[position:token.start()]))
+        raw = token.group(0)
+        if raw.startswith("`"):
+            result.append("<code>" + html.escape(raw[1:-1]) + "</code>")
+        elif token.group(2) is not None:
+            label, url = html.escape(token.group(2)), safe_url(token.group(3))
+            result.append(label if url is None else '<a href="' + html.escape(url, quote=True)
+                          + '" target="_blank" rel="noopener noreferrer">' + label + "</a>")
+        else:
+            result.append("<strong>" + html.escape(token.group(4)) + "</strong>")
+        position = token.end()
+    result.append(html.escape(text[position:]))
+    return "".join(result)
 
 def md_to_html(md_text):
-    html = []
-    in_list = False
-    in_code = False
-    in_table = False
-
+    out, code, block = [], False, None
+    def close():
+        nonlocal block
+        if block == "ul": out.append("</ul>")
+        if block == "table": out.append("</tbody></table>")
+        block = None
     for line in md_text.splitlines():
-        line_stripped = line.rstrip()
-
-        if line_stripped.startswith("```"):
-            if in_code:
-                html.append("</code></pre>")
-                in_code = False
-            else:
-                html.append("<pre><code>")
-                in_code = True
+        if line.lstrip().startswith("```"):
+            close();out.append("</code></pre>" if code else "<pre><code>");code = not code
             continue
-
-        if in_code:
-            escaped = line.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
-            html.append(escaped)
-            continue
-
-        escaped = line_stripped.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
-
-        if escaped.startswith("|") and escaped.endswith("|"):
-            cells = [c.strip() for c in escaped.split("|")[1:-1]]
-            if all(c.startswith("---") or c == "" for c in cells):
-                continue
-            if not in_table:
-                html.append("<table>")
-                in_table = True
-                html.append("<thead><tr>")
-                for cell in cells:
-                    html.append(f"<th>{cell}</th>")
-                html.append("</tr></thead><tbody>")
-            else:
-                html.append("<tr>")
-                for cell in cells:
-                    html.append(f"<td>{cell}</td>")
-                html.append("</tr>")
-            continue
+        if code:
+            out.append(html.escape(line));continue
+        stripped = line.strip()
+        if stripped.startswith("|") and stripped.endswith("|"):
+            cells = [x.strip() for x in stripped[1:-1].split("|")]
+            if all(re.fullmatch(r":?-+:?", x) for x in cells): continue
+            if block != "table":
+                close();out.append("<table><thead><tr>" + "".join("<th>" + inline(x) + "</th>" for x in cells) + "</tr></thead><tbody>");block="table"
+            else: out.append("<tr>" + "".join("<td>" + inline(x) + "</td>" for x in cells) + "</tr>")
+        elif stripped.startswith(("- ", "* ")):
+            if block != "ul": close();out.append("<ul>");block="ul"
+            out.append("<li>" + inline(stripped[2:]) + "</li>")
         else:
-            if in_table:
-                html.append("</tbody></table>")
-                in_table = False
-
-        if escaped.startswith("# "):
-            html.append(f"<h1>{escaped[2:]}</h1>")
-        elif escaped.startswith("## "):
-            html.append(f"<h2>{escaped[3:]}</h2>")
-        elif escaped.startswith("### "):
-            html.append(f"<h3>{escaped[4:]}</h3>")
-        elif escaped.startswith("#### "):
-            html.append(f"<h4>{escaped[5:]}</h4>")
-        elif escaped.startswith("- ") or escaped.startswith("* "):
-            if not in_list:
-                html.append("<ul>")
-                in_list = True
-            html.append(f"<li>{escaped[2:]}</li>")
-        else:
-            if in_list:
-                html.append("</ul>")
-                in_list = False
-            if not escaped.strip():
-                html.append("<br/>")
-            else:
-                html.append(f"<p>{escaped}</p>")
-
-    if in_list:
-        html.append("</ul>")
-    if in_code:
-        html.append("</code></pre>")
-    if in_table:
-        html.append("</tbody></table>")
-
-    result = "\n".join(html)
-    result = re.sub(r"\*\*(.*?)\*\*", r"<strong>\1</strong>", result)
-    result = re.sub(r"\*(.*?)\*", r"<em>\1</em>", result)
-    result = re.sub(r"`(.*?)`", r"<code>\1</code>", result)
-    result = re.sub(r"\[(.*?)\]\((.*?)\)", r'<a href="\2" target="_blank">\1</a>', result)
-
-    return result
+            close();heading=re.match(r"^(#{1,6}) (.*)$", stripped)
+            if heading:
+                n=len(heading[1]);out.append(f"<h{n}>" + inline(heading[2]) + f"</h{n}>")
+            elif stripped: out.append("<p>" + inline(stripped) + "</p>")
+    if code: out.append("</code></pre>")
+    close()
+    return "\n".join(out)
 
 with open("README.md", "r", encoding="utf-8") as f:
     content = f.read()
@@ -97,9 +93,6 @@ template = f"""<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <title>README</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <style>
         :root {{
             --bg-color: #0b0f19;

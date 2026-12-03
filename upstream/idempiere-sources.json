@@ -1,5 +1,5 @@
 {
-  "about": "Upstream sources the iDempiere skills of this distribution follow. Nothing from them is copied here: scripts/idempiere-upstream.js clones each one into a temporary directory and reports what changed since the pinned commit. Bump a pin only after reviewing the change and recording the decision (rsc-brain alge-idempiere, topic skills-upstream-sync).",
+  "about": "Reviewed references and selective derivatives. Exact asset lineage/license: idempiere-provenance.json. Checker never imports content or certifies execution. Pins advance only after recorded review.",
   "sources": [
     {
       "id": "idempiere-core",
@@ -8,7 +8,17 @@
       "pinned": "dab11212e6a8b9034d25b2e4b9fa0b8862486db6",
       "paths": [
         "AGENTS.md",
-        ".agents/skills"
+        ".agents/skills",
+        "LICENSE.md",
+        "README.md",
+        "org.idempiere.parent/pom.xml",
+        "org.adempiere.base/src/org/compiere/db/CConnection.java",
+        "org.adempiere.base/src/org/compiere/db/AdempiereDatabase.java",
+        "org.compiere.db.postgresql.provider/src/org/compiere/db/DB_PostgreSQL.java",
+        "org.compiere.db.oracle.provider/src/org/compiere/db/DB_Oracle.java",
+        "org.idempiere.test/src/org/idempiere/test/base/CConnectionIsolationTest.java",
+        "LICENSE",
+        "COPYING"
       ],
       "license": "GPL-2.0",
       "use": "Rules re-expressed in idempiere-plugins and idempiere-integration-test. The upstream skills target core contribution and are not imported. 2026-12-02: reviewed-no-impact for 5228e70c..dab11212. Tracked AGENTS/skills and license paths are unchanged. IDEMPIERE-7220 concerns community 14 JDBC connection checkout and does not change project guidance for 13.",
@@ -17,7 +27,8 @@
         "idempiere-integration-test"
       ],
       "projectTarget": "13",
-      "communityDevelopment": "14"
+      "communityDevelopment": "14",
+      "review_scope": "Includes supporting legal/build/API context; review against target13, not runtime certification."
     },
     {
       "id": "idempiere-core-release-13",
@@ -27,7 +38,15 @@
       "paths": [
         "org.adempiere.pipo/src/org/adempiere/pipo2",
         "org.idempiere.test/src/org/idempiere/test/DictionaryIDs.java",
-        "org.adempiere.base/src/org/idempiere/print"
+        "org.adempiere.base/src/org/idempiere/print",
+        "LICENSE.md",
+        "README.md",
+        "org.idempiere.parent/pom.xml",
+        "org.idempiere.test/src/org/idempiere/test/AbstractTestCase.java",
+        "org.adempiere.plugin.utils/src/org/adempiere/plugin/utils/Incremental2PackActivator.java",
+        "LICENSE",
+        "COPYING",
+        "org.adempiere.base/src/org/compiere/model/X_AD_Package_Imp_Detail.java"
       ],
       "license": "GPL-2.0",
       "use": "API de los proyectos que migran a 13: PackIn/2Pack, DictionaryIDs de las pruebas y el renderizador de reportes (IDEMPIERE-7070).",
@@ -37,7 +56,8 @@
         "idempiere-freemarker-print-template"
       ],
       "projectTarget": "13",
-      "communityDevelopment": "14"
+      "communityDevelopment": "14",
+      "review_scope": "Includes supporting legal/build/API context; review against target13, not runtime certification."
     },
     {
       "id": "hengsin-skills",
@@ -45,13 +65,17 @@
       "branch": "main",
       "pinned": "a7ec5db8f7459ad67fd0753e0f314ba69021a9cb",
       "paths": [
-        "."
+        ".",
+        "LICENSE",
+        "LICENSE.md",
+        "COPYING"
       ],
       "license": null,
       "use": "Plugin skills. Not imported until the repository has a license.",
       "tracks": [],
       "projectTarget": "13",
-      "communityDevelopment": "14"
+      "communityDevelopment": "14",
+      "review_scope": "Includes supporting legal/build/API context; review against target13, not runtime certification."
     },
     {
       "id": "hengsin-examples",
@@ -61,7 +85,14 @@
       "paths": [
         "org.idempiere.test.example",
         "org.idempiere.jasper.example",
-        "org.idempiere.framework.listener.example"
+        "org.idempiere.framework.listener.example",
+        "README.md",
+        "SKILL.md",
+        "parent-repository-pom.xml",
+        "parent-targetplatform-pom.xml",
+        "LICENSE",
+        "LICENSE.md",
+        "COPYING"
       ],
       "license": "GPL-2.0 (per-file headers; no repository LICENSE)",
       "use": "Basis of the GPL-2.0 templates in the skills listed in tracks.",
@@ -71,7 +102,8 @@
         "idempiere-osgi-framework-listener"
       ],
       "projectTarget": "13",
-      "communityDevelopment": "14"
+      "communityDevelopment": "14",
+      "review_scope": "Includes supporting legal/build/API context; review against target13, not runtime certification."
     },
     {
       "id": "carl0gonzalez-skills",
@@ -82,7 +114,16 @@
         "idempiere-13/idempiere-plugin-compiler",
         "idempiere-13/jenkinsfile-developer",
         "idempiere-14/idempiere-plugin-compiler",
-        "idempiere-14/jenkinsfile-developer"
+        "idempiere-14/jenkinsfile-developer",
+        "LICENSE",
+        "README.md",
+        "docs/SOURCES.md",
+        "docs/VERSIONING.md",
+        "idempiere-12/jenkinsfile-developer",
+        "idempiere-13/README.md",
+        "idempiere-14/README.md",
+        "LICENSE.md",
+        "COPYING"
       ],
       "license": "MIT",
       "use": "Adapted to native (Docker-free) builds; generate_readme.py.template keeps its MIT notice. Reviewed source paths unchanged for compiler/Jenkins. Project target13; track14 only as community development.",
@@ -91,7 +132,8 @@
         "idempiere-jenkinsfile-developer"
       ],
       "projectTarget": "13",
-      "communityDevelopment": "14"
+      "communityDevelopment": "14",
+      "review_scope": "Includes supporting legal/build/API context; review against target13, not runtime certification."
     },
     {
       "id": "muriloht-print-template",
@@ -99,7 +141,10 @@
       "branch": "main",
       "pinned": "b078989284cfafe6cc00a6ad5bd268d49f75061a",
       "paths": [
-        "."
+        ".",
+        "LICENSE",
+        "LICENSE.md",
+        "COPYING"
       ],
       "license": "GPL-2.0-or-later",
       "use": "Source-referenced only; no renderer code copied. Current beta declares iDempiere14; 13 requires an independently verified revision/backport. Review tenant/role guards, limits, language and dictionary resolution.",
@@ -107,7 +152,8 @@
         "idempiere-freemarker-print-template"
       ],
       "projectTarget": "13",
-      "communityDevelopment": "14"
+      "communityDevelopment": "14",
+      "review_scope": "Includes supporting legal/build/API context; review against target13, not runtime certification."
     }
   ]
 }

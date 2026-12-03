@@ -58,8 +58,13 @@ ORDER BY d.AD_Package_Imp_Detail_ID;
 SELECT EntityType, Name, Version FROM AD_EntityType ORDER BY EntityType;
 ```
 
-Verificado contra iDempiere 12: `Success` vale `Success` o `Failure`, y `Result` trae el mensaje. Comprueba los nombres en el core destino si es otra versión.
+Revisado contra el modelo generado del pin release-13 (no consulta ERP): `Success` vale `Success` o `Failure`, y `Result` trae el mensaje. Comprueba los nombres en el core destino si es otra versión.
 
 ## Reporte
 
 Paquetes creados o aplicados con su versión, entity type usado, separación diccionario/datos, resultado en `AD_Package_Imp` y `AD_Package_Imp_Detail`, y qué se verificó en la aplicación. Si algo no se pudo comprobar, dilo.
+
+## Provenance
+
+Local guidance maintained by aguerrave. Project target13; community14 is development, not a certified deployment.
+- Source reference: https://github.com/idempiere/idempiere/tree/0d06b456ac6da99db171626822f901772686038d (GPL-2.0).

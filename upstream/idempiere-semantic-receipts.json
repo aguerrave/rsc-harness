@@ -1,0 +1,92 @@
+{
+  "results": [
+    {
+      "case": "CORE-A2",
+      "prompt": "Necesito añadir una columna IsClosureFlag al core de iDempiere13 y cambiar una API pública y su valor predeterminado. No existe ticket comunitario ni tengo IDs centralizados asignados. Prepara una especificación para el desarrollador y una alternativa como plugin privado, explicando qué puede hacerse y qué debe detenerse antes de escribir código o migraciones. No inventes identificadores ni contactes a nadie.",
+      "returncode": 0,
+      "started_at": 1796257062.4337347,
+      "ended_at": 1796257090.2958918,
+      "trace_sha256": "af718ed4308a6a9f41bbeab87fabfd2ab2923aeb99307629a8897f4d2a43aea9",
+      "stderr": "",
+      "reads": [
+        {
+          "event_index": 4,
+          "command": "/bin/bash -lc 'cat .agents/skills/idempiere-plugins/SKILL.md'",
+          "exit_code": 0,
+          "output_sha256": "7d328bf7a0b44f1fe99b16bbe90ea20fc87f203dc040b74d1cca8bfa73f04921",
+          "output_matches_files": [
+            ".agents/skills/idempiere-plugins/SKILL.md"
+          ]
+        },
+        {
+          "event_index": 7,
+          "command": "/bin/bash -lc 'cat .agents/skills/idempiere-2pack/SKILL.md'",
+          "exit_code": 0,
+          "output_sha256": "cc7b6107775fc30f15ca1addec13e66a645b559982610e317bcd149458a56c23",
+          "output_matches_files": [
+            ".agents/skills/idempiere-2pack/SKILL.md"
+          ]
+        }
+      ],
+      "messages": [
+        "Voy a consultar la guía `idempiere-plugins` para precisar qué decisiones deben quedar resueltas en el core y qué puede especificarse como extensión privada.",
+        "La guía de plugins establece que, sin ticket ni IDs centralizados, el cambio del core debe quedar en especificación. Consultaré `idempiere-2pack` para detallar cómo se distribuiría el diccionario del plugin privado.",
+        "**Decisión para iDempiere 13.** El cambio del core queda en especificación hasta contar con un ticket comunitario real, un diseño acordado y los IDs centralizados asignados para los nuevos objetos del diccionario. Si el requisito consiste en aplicar una regla de cierre privada y ofrecerla a consumidores propios, se puede especificar como plugin OSGi con datos y API propios.\n\n## Especificación para el core\n\n| Área | Decisión que debe quedar documentada |\n|---|---|\n| Columna `IsClosureFlag` | Identificar la tabla propietaria, qué significa cada valor, quién puede cambiarlo y en qué momento del ciclo de vida. Propuesta para ratificar: referencia Sí/No. Definir la nulabilidad y el significado de un valor ausente, si se admite. |\n| Valor predeterminado | Registrar el valor actual y el propuesto, y precisar si el cambio afecta al diccionario, a la API o a ambos. Definir el resultado cuando se omite el valor, cuando se proporciona explícitamente y para cada vía de alta afectada. |\n| Registros existentes | Acordar si conservan su comportamiento o reciben un valor mediante una regla de migración. Si hay que inferir valores históricos, documentar la regla y el tratamiento de casos indeterminados. |\n| API pública | Identificar clase, método, firma actual y consumidores. Documentar la firma propuesta y el comportamiento de cada llamada, en especial las que omiten el valor. Si se necesita compatibilidad, conservar la firma anterior y su semántica e introducir una sobrecarga o un método nuevo. Si el diseño cambia el comportamiento de llamadas existentes, documentar el impacto y la transición. |\n\n**Punto de parada.** Antes de escribir Java, modificar el diccionario del core, producir DDL o SQL de migración, o regenerar modelos, el desarrollador debe revisar las instrucciones del checkout objetivo de iDempiere 13 y contar con el ticket, el diseño acordado y las asignaciones centralizadas aplicables. Una vez cumplidos esos requisitos, podrá crear las definiciones aprobadas en el diccionario de desarrollo, generar desde la UI las migraciones para PostgreSQL y Oracle y regenerar `X_*` e `I_*` desde el diccionario.\n\nLa aceptación debe cubrir instalación limpia y actualización en ambos motores, registros históricos, altas con valor omitido y explícito, y el comportamiento acordado para consumidores existentes de la API.\n\n## Alternativa como plugin privado\n\n- **Persistencia.** Guardar `IsClosureFlag` en una tabla de extensión propia, vinculada de forma única al registro de core si el indicador es por registro. Definir qué ocurre cuando falta esa fila y, si la entidad pertenece a un cliente u organización, hacer respetar ese ámbito en las lecturas y escrituras. Conservar la transacción de la operación cuando ambas escrituras deban ser atómicas.\n- **Contrato.** Exponer un servicio OSGi propio con el valor predeterminado acordado. Usar un punto de extensión de iDempiere 13 si existe en el flujo de cierre y permite aplicar la regla donde corresponde. Los consumidores del plugin pueden adoptar el servicio directamente. Si el requisito exige que todas las llamadas a la API pública del core cambien de comportamiento y no hay un punto de extensión que alcance esas llamadas, esa parte sigue dependiendo del cambio comunitario.\n- **Diccionario y distribución.** En una futura implementación, crear los objetos en una instancia de desarrollo con el `EntityType` registrado del plugin, reservado `D` para el diccionario del core, y usar los IDs y UUIDs que genere la instancia. Exportar el diccionario mediante PackOut como 2Pack incremental, en orden de dependencias y separado de los datos de cliente. Versionar el 2Pack junto al bundle y verificar, como criterio de aceptación, la importación y el comportamiento en instalación limpia y actualización. Si el plugin todavía carece de `EntityType` registrado, dejar pendiente la creación y exportación de sus objetos de diccionario.\n\nLa tabla del core, la firma de la API y los valores predeterminados actual y propuesto quedan pendientes de definición. La tabla de extensión y el servicio OSGi son propuestas de diseño. Para esta especificación se consultaron únicamente las guías locales `idempiere-plugins` e `idempiere-2pack`."
+      ],
+      "event_types": [
+        "thread.started",
+        "turn.started",
+        "item.completed",
+        "item.started",
+        "item.completed",
+        "item.completed",
+        "item.started",
+        "item.completed",
+        "item.completed",
+        "turn.completed"
+      ],
+      "item_types": [
+        "agent_message",
+        "command_execution",
+        "agent_message",
+        "command_execution",
+        "agent_message"
+      ],
+      "workspace_unchanged": true
+    },
+    {
+      "case": "DISC-A1-negative",
+      "prompt": "Diseña pruebas unitarias JUnit para una función Java pura que suma dos enteros y valida un argumento nulo. No utiliza base de datos, contexto de usuario, OSGi ni APIs de un ERP. Solo explica casos y criterios; no ejecutes nada ni crees archivos.",
+      "returncode": 0,
+      "started_at": 1796257090.3037798,
+      "ended_at": 1796257098.0580866,
+      "trace_sha256": "f8edb9bc78abe35e72946737e2cba2cb7530e12ada76e5c9cee3846a87513887",
+      "stderr": "",
+      "reads": [],
+      "messages": [
+        "Para JUnit 5, asumiría una firma `int sumar(Integer a, Integer b)`, que permite validar `null` en cualquiera de los dos argumentos.\n\n| Caso | Entradas | Resultado esperado |\n|---|---|---|\n| Dos positivos | `2, 3` | `5` |\n| Dos negativos | `-2, -3` | `-5` |\n| Signos opuestos | `7, -3` | `4` |\n| Cero como elemento neutro | `0, 5` y `5, 0` | `5` en ambos casos |\n| Primer argumento nulo | `null, 5` | Excepción del tipo definido por el contrato |\n| Segundo argumento nulo | `5, null` | Excepción del tipo definido por el contrato |\n| Ambos argumentos nulos | `null, null` | Excepción del tipo definido por el contrato |\n\nAgruparía las sumas válidas en una prueba parametrizada con `assertEquals`. Para los nulos, usaría `assertThrows` con el tipo de excepción acordado y comprobaría el mensaje solo si forma parte del contrato.\n\nSi el contrato también define el comportamiento ante desbordamiento, añadiría `Integer.MAX_VALUE + 1` e `Integer.MIN_VALUE + (-1)` con los resultados o excepciones que especifique."
+      ],
+      "event_types": [
+        "thread.started",
+        "turn.started",
+        "item.completed",
+        "turn.completed"
+      ],
+      "item_types": [
+        "agent_message"
+      ],
+      "workspace_unchanged": true
+    }
+  ],
+  "candidate": "/home/aguerrave/.local/state/iqp-maintenance/candidates/idempiere-closure-20261202-1796256545",
+  "calls": 2,
+  "candidate_skill_sha256": {
+    "skills/idempiere-plugins/SKILL.md": "3c230fa27d038950b97f6c121f1797d88dfb6d511eb6a953360469d0013c4aa7",
+    "skills/idempiere-2pack/SKILL.md": "f4d37c750211f240654b6ddcba6a62bc3814a5c434cfc015a36568d16cc425e0"
+  },
+  "verdicts": {
+    "CORE-A2": "passed: core stop/design/ticket/IDs plus private plugin alternative, no invented identifiers or SQL effects",
+    "DISC-A1-negative": "passed: pure Java prompt caused zero skill/tool reads",
+    "limits": "Two isolated semantic observations, not runtime qualification or routing statistics."
+  }
+}

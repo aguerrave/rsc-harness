@@ -4,7 +4,15 @@ import { dirname, join } from 'node:path';
 export function writeSkill(id, fromDir, toPath) {
   const body = readFileSync(join(fromDir, 'SKILL.md'), 'utf8');
   mkdirSync(dirname(toPath), { recursive: true });
-  writeFileSync(toPath, `---\ndescription: rsc skill ${id}\nalwaysApply: false\n---\n${stripFrontmatter(body)}`);
+  const own = id.startsWith('idempiere-');
+  const description = own ? body.match(/^description: (.+)$/m)?.[1] : null;
+  let content = stripFrontmatter(body);
+  if (own) {
+    content = content.replace(/`((?:assets|references|scripts)\/[^`\s]+)`/g,
+      (_, path) => `\`.rsc/skills/${id}/${path}\``);
+    content = `Resource paths below are relative to the project root, not .cursor/rules.\n\n${content}`;
+  }
+  writeFileSync(toPath, `---\ndescription: ${description || `rsc skill ${id}`}\nalwaysApply: false\n---\n${content}`);
   return [toPath];
 }
 

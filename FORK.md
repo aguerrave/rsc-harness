@@ -51,3 +51,15 @@ Base upstream4.2.1; empaquetado incluye upstream/idempiere-sources.json para que
 - iDempiere 13 sigue siendo el destino del proyecto. Se verificaron en caché los pins sin cambios de `release-13` (`0d06b456`), hengsin-skills (`a7ec5db8`), hengsin-examples (`3ce46a29`), carl0gonzalez-skills (`8a12d2af`) y muriloht-print-template (`b0789892`). Se mantienen sus decisiones de licencia y reutilización.
 - iDempiere 14 (desarrollo comunitario). El rango `5228e70c..dab11212` deja intactos `AGENTS.md`, `.agents/skills`, `LICENSE.md` y `license.html`. IDEMPIERE-7220 ajusta la obtención de conexiones JDBC y añade cobertura para el aislamiento y los fallos de configuración. Se avanza el pin de `master` como revisado sin impacto en las skills del proyecto.
 - Los hooks locales y los scripts protegidos se conservaron. La versión upstream cambia los campos de los hooks Codex que genera el instalador. La reconciliación con los hooks ya aprobados queda pendiente de revisión separada.
+
+## Candidato aislado de cierre sobre4.2.3 —2026-12-02
+
+Sin cambiar versión/ref publicada ni activar. Provenance por asset y licencias completas, watcher contextual, Cursor con descripción semántica/rutas .rsc/skills, converter offline seguro y smoke JUnit honesto. Java17 es requisito13. No importar material sin licencia ni motor14 en13. Revisar evidencia antes de publicar/adoptar.
+
+Aclaración de licencia del candidato: la descripción anterior de una distribución uniformemente MIT queda corregida por MIT AND GPL-2.0-or-later para la colección. El motor externo no se copia. La atribución de cada asset y los textos completos viajan con las copias nativas.
+
+Integración aislada: se conserva commit automático c69818f7c8b3b321d4d03e52c00eb9b3540ff2a6 y toda su bitácora. No se publica ni concede confianza. Los cambios de4.2.3 en review ledger y entrega Claude no son cambios del ERP13.
+
+## Portable isolated test dependencies
+
+The source acceptance suite uses a pinned external cache; no JAR belongs in the repository or tarball. Set RSC_IDEMPIERE_TEST_CONFIG to a JSON config with schema_version1 and absolute cache_root, or provision ~/.config/iqp-maintenance/test-dependencies.json. Repository upstream/idempiere-test-dependencies.json owns version/SHA/size; the config only locates the cache. Run npm run idempiere:test-deps, then node scripts/idempiere-acceptance.js --run-isolated. Missing/configured-wrong/corrupt dependencies fail with exit2 before Java execution. No fallback to .closure-libs and no automatic download. Future pinned versions use their own versioned path in the same cache. This is standalone template testing, not enabling renderer14 for13.

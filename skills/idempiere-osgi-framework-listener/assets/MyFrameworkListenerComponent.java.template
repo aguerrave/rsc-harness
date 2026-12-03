@@ -21,11 +21,13 @@
  **********************************************************************/
 package ${package};
 
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
-
 import org.compiere.util.CLogger;
-import org.osgi.framework.Bundle;
 import org.osgi.framework.BundleContext;
 import org.osgi.framework.FrameworkEvent;
 import org.osgi.framework.FrameworkListener;
@@ -34,62 +36,74 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 
 /**
- * Declarative Services component that registers itself as an OSGi
- * FrameworkListener. immediate=true starts it with the bundle; no
- * Bundle-Activator is needed.
+ * Readiness is an explicit project contract, not "all bundles RESOLVED".
+ * Override isReady with quick checks of required services (prefer mandatory
+ * DS references). Default false intentionally prevents unconfigured startup work.
+ * Worker checks after activation too, so late activation cannot miss startup.
+ * One attempt per component activation, not distributed exactly-once execution.
  */
 @Component(immediate = true)
 public class ${componentClassName} implements FrameworkListener {
+    private static final CLogger log = CLogger.getCLogger(${componentClassName}.class);
+    private final AtomicBoolean attempted = new AtomicBoolean(false);
+    private volatile BundleContext context;
+    private volatile ScheduledExecutorService worker;
 
-	private static final CLogger log = CLogger.getCLogger(${componentClassName}.class);
+    @Activate
+    protected synchronized void activate(BundleContext ctx) {
+        if (context != null) throw new IllegalStateException("Already activated");
+        context = ctx;
+        attempted.set(false);
+        ctx.addFrameworkListener(this);
+        worker = Executors.newSingleThreadScheduledExecutor(task -> {
+            Thread thread = new Thread(task, "plugin-readiness");
+            thread.setDaemon(true);
+            return thread;
+        });
+        worker.scheduleWithFixedDelay(this::checkAndRun, 0, pollMillis(), TimeUnit.MILLISECONDS);
+    }
 
-	private final AtomicBoolean ranOnce = new AtomicBoolean(false);
-	private volatile BundleContext bundleContext;
+    @Deactivate
+    protected synchronized void deactivate(BundleContext unused) {
+        BundleContext previous = context;
+        context = null;
+        if (previous != null) previous.removeFrameworkListener(this);
+        ScheduledExecutorService previousWorker = worker;
+        worker = null;
+        if (previousWorker != null) previousWorker.shutdownNow();
+    }
 
-	@Activate
-	protected void activate(BundleContext context) {
-		this.bundleContext = context;
-		context.addFrameworkListener(this);
-	}
+    protected long pollMillis() { return 250L; }
 
-	@Deactivate
-	protected void deactivate(BundleContext context) {
-		BundleContext ctx = context != null ? context : this.bundleContext;
-		if (ctx != null) {
-			ctx.removeFrameworkListener(this);
-		}
-		this.bundleContext = null;
-	}
+    protected boolean isReady() {
+        // Implement target13 service readiness or mandatory @Reference checks.
+        // RESOLVED is not proof that the service dependency is ready.
+        return false;
+    }
 
-	@Override
-	public void frameworkEvent(FrameworkEvent event) {
-		switch (event.getType()) {
-			case FrameworkEvent.ERROR:
-				log.log(Level.SEVERE, "OSGi framework error in "
-						+ (event.getBundle() != null ? event.getBundle().getSymbolicName() : "framework"),
-						event.getThrowable());
-				break;
-			case FrameworkEvent.STARTLEVEL_CHANGED:
-				onStartLevelChanged();
-				break;
-			default:
-				break;
-		}
-	}
+    protected void runOnce() {
+        // Implement isolated startup work. Do not auto-retry ambiguous effects.
+    }
 
-	private void onStartLevelChanged() {
-		BundleContext ctx = bundleContext;
-		if (ctx == null) {
-			return;
-		}
-		for (Bundle bundle : ctx.getBundles()) {
-			if (bundle.getState() != Bundle.ACTIVE && bundle.getState() != Bundle.RESOLVED) {
-				return; // not everything is up yet; wait for the next start-level change
-			}
-		}
-		// The event can fire more than once: run the one-time logic only once.
-		if (ranOnce.compareAndSet(false, true)) {
-			// TODO: one-time "everything is started" logic
-		}
-	}
+    private synchronized void checkAndRun() {
+        if (context == null || attempted.get()) return;
+        try {
+            if (isReady() && attempted.compareAndSet(false, true)) runOnce();
+        } catch (RuntimeException error) {
+            log.log(Level.SEVERE, "Startup readiness/work failed", error);
+        }
+    }
+
+    @Override
+    public void frameworkEvent(FrameworkEvent event) {
+        if (event.getType() == FrameworkEvent.ERROR) {
+            log.log(Level.SEVERE, "OSGi framework error", event.getThrowable());
+        } else if (event.getType() == FrameworkEvent.STARTLEVEL_CHANGED) {
+            ScheduledExecutorService current = worker;
+            if (current != null) {
+                try { current.execute(this::checkAndRun); }
+                catch (RejectedExecutionException stopping) { /* deactivation race */ }
+            }
+        }
+    }
 }

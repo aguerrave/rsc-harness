@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "target": "13",
+  "community_development": "14",
+  "source_policy": {
+    "idempiere-core": "selective-derivative-or-api-reference-see-assets",
+    "idempiere-core-release-13": "selective-derivative-or-api-reference-see-assets",
+    "hengsin-skills": "reference-only-no-copy",
+    "hengsin-examples": "selective-derivative-or-api-reference-see-assets",
+    "carl0gonzalez-skills": "selective-derivative-or-api-reference-see-assets",
+    "muriloht-print-template": "reference-only-no-copy"
+  },
+  "assets": [
+    {
+      "path": "skills/idempiere-integration-test/assets/MyTestCase.java.template",
+      "license": "GPL-2.0-or-later",
+      "origin": [
+        {
+          "repository": "https://github.com/hengsin/idempiere-examples.git",
+          "commit": "3ce46a29af188be84f538f822bd0acc7d5914265",
+          "path": "org.idempiere.test.example/src/org/idempiere/test/example/MyTestCase.java",
+          "url": "https://github.com/hengsin/idempiere-examples/blob/3ce46a29af188be84f538f822bd0acc7d5914265/org.idempiere.test.example/src/org/idempiere/test/example/MyTestCase.java"
+        }
+      ],
+      "adaptation": "Isolated closure candidate; original pins unchanged."
+    },
+    {
+      "path": "skills/idempiere-jasper-report-bundle/assets/MyActivator.java.template",
+      "license": "GPL-2.0-or-later",
+      "origin": [
+        {
+          "repository": "https://github.com/hengsin/idempiere-examples.git",
+          "commit": "3ce46a29af188be84f538f822bd0acc7d5914265",
+          "path": "org.idempiere.jasper.example/src/org/idempiere/jasper/example/MyActivator.java",
+          "url": "https://github.com/hengsin/idempiere-examples/blob/3ce46a29af188be84f538f822bd0acc7d5914265/org.idempiere.jasper.example/src/org/idempiere/jasper/example/MyActivator.java"
+        }
+      ],
+      "adaptation": "Isolated closure candidate; original pins unchanged."
+    },
+    {
+      "path": "skills/idempiere-osgi-framework-listener/assets/MyFrameworkListenerComponent.java.template",
+      "license": "GPL-2.0-or-later",
+      "origin": [
+        {
+          "repository": "https://github.com/hengsin/idempiere-examples.git",
+          "commit": "3ce46a29af188be84f538f822bd0acc7d5914265",
+          "path": "org.idempiere.framework.listener.example/src/org/idempiere/framework/listener/example/MyFrameworkListenerComponent.java",
+          "url": "https://github.com/hengsin/idempiere-examples/blob/3ce46a29af188be84f538f822bd0acc7d5914265/org.idempiere.framework.listener.example/src/org/idempiere/framework/listener/example/MyFrameworkListenerComponent.java"
+        }
+      ],
+      "adaptation": "Isolated closure candidate; original pins unchanged."
+    },
+    {
+      "path": "skills/idempiere-jenkinsfile-developer/assets/generate_readme.py.template",
+      "license": "MIT",
+      "origin": [
+        {
+          "repository": "https://github.com/Carl0gonzalez/AI-Skills-Idempiere.git",
+          "commit": "8a12d2af48c0560cb7fd02d706f093f45e13c0cc",
+          "path": "idempiere-12/jenkinsfile-developer/SKILL.md",
+          "url": "https://github.com/Carl0gonzalez/AI-Skills-Idempiere/blob/8a12d2af48c0560cb7fd02d706f093f45e13c0cc/idempiere-12/jenkinsfile-developer/SKILL.md"
+        }
+      ],
+      "adaptation": "Isolated closure candidate; original pins unchanged."
+    },
+    {
+      "path": "skills/idempiere-freemarker-print-template/assets/example-list-template.ftlh",
+      "license": "MIT",
+      "origin": [
+        {
+          "repository": "https://github.com/aguerrave/rsc-harness",
+          "baseline_commit": "630326209665cc516a42fdbbbc72591ac7ffe85d",
+          "path": "skills/idempiere-freemarker-print-template/assets/example-list-template.ftlh",
+          "derivation": "Baseline fork asset with no third-party derivation declared; MIT is the baseline distribution default, not an assertion of verified upstream authorship.",
+          "provenance_limit": "No renderer implementation copied; future third-party source matches require review under that source license."
+        }
+      ],
+      "adaptation": "Isolated closure candidate; original pins unchanged."
+    }
+  ]
+}

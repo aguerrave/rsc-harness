@@ -73,3 +73,16 @@ that file.
 
 The tests added or changed, the exact command run, and the result. If the tests
 were not run, or were already failing before the change, say so plainly.
+
+## Provenance
+
+Local guidance maintained by aguerrave. Project target13; community14 is development, not a certified deployment.
+- Source reference: https://github.com/idempiere/idempiere/tree/5228e70c2fd5d6953402e2d0cd3b77e280c24078 (GPL-2.0).
+- Source reference: https://github.com/idempiere/idempiere/tree/0d06b456ac6da99db171626822f901772686038d (GPL-2.0).
+- Source reference: https://github.com/hengsin/idempiere-examples/tree/3ce46a29af188be84f538f822bd0acc7d5914265 (GPL-2.0 (per-file headers; no repository LICENSE)).
+- Asset lineage: `references/provenance.md`.
+- Distributed license: `references/LICENSE-GPL-2.0.txt`.
+
+## Template contract
+
+The default is a read-only context smoke, not a completed order or plugin regression. A workflow test needs a complete fixture: document type, partner, dates, currency/price list, warehouse, required lines/products/quantities, a specific business assertion and rollback proof. Never complete an empty MOrder and call it certified. Compile against actual13 APIs. Java17 is the requirement for13, not a blocker.

@@ -1,0 +1,14 @@
+{
+  "commit": "0d06b456ac6da99db171626822f901772686038d",
+  "path": "org.adempiere.base/src/org/compiere/model/X_AD_Package_Imp_Detail.java",
+  "fields": [
+    "Success",
+    "Result",
+    "TableName",
+    "Name",
+    "Type",
+    "Action"
+  ],
+  "source_sha256": "f786ec9fb4cb7b550baa1a88677633a1ef3ee8037fc1e2064414f87039cb00b6",
+  "runtime_verified": false
+}

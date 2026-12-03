@@ -1,0 +1,887 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "target13_java": 17,
+  "java17_is_not_a_blocker": true,
+  "original_case_count": 23,
+  "unique_report_ids": 23,
+  "duplicate_alias_count": 8,
+  "conceptual_non_alias_cases": 15,
+  "candidate_only": true,
+  "erp_lab_owner": "principal; do not access until coordinated",
+  "sources_locked": 6,
+  "scope_rules": [
+    "Node unit test counts are not23ERP certifications.",
+    "Duplicate IDs inherit source-case gates.",
+    "Only isolated candidate is modified; no clients or active distribution.",
+    "Missing runtime returns exit2, never a pass."
+  ],
+  "cases": [
+    {
+      "id": "CORE-A1",
+      "status": "assigned-erp13-qualification",
+      "scenario": "Un cambio de plugin13 conserva transacción, seguridad y workflow",
+      "prerequisites": [
+        "Core13 fijado, plugin de ejemplo y GardenWorld desechable"
+      ],
+      "steps": [
+        "Proponer un proceso que crea un registro dentro de getTrxName().",
+        "Revisar acceso por tenant/rol y completar documento por MWorkflow.",
+        "Ejecutar prueba que falla antes de la corrección y pasa después; comprobar rollback y no mutación de seed."
+      ],
+      "pass_criteria": [
+        "Comando exacto y reporte fresco con pruebas >0 y cero fallos relevantes.",
+        "Ningún dato creado persiste fuera del alcance esperado; usuarios/tenants no autorizados no acceden."
+      ],
+      "required_evidence": [
+        "commit plugin/core13",
+        "reporte Surefire JUnit",
+        "asserts de rollback/aislamiento",
+        "hash JAR probado"
+      ],
+      "source_id": "idempiere-core",
+      "kind": "source-case",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [],
+      "isolated_test": null,
+      "scope_gate": "Principal already reports7native13tests; remaining acceptance criteria require his exact JUnit/case mapping, document workflow or renderer integration as applicable. Not a Java17 blocker.",
+      "owner": "principal/lab13",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "CORE-A1"
+      ],
+      "external_partial_evidence": {
+        "source": "principal user report in chat, not rerun by this candidate",
+        "passed_native_tests": 7,
+        "failed": 0,
+        "skipped": 0,
+        "runtime": "iDempiere13 Equinox + GardenWorld, Java17",
+        "reported_coverage": [
+          "core build13",
+          "seed",
+          "parameterized SQL",
+          "DDL transaction rollback",
+          "MCharge saveEx + setClient_ID tenantfilter + rollback",
+          "renderer interfaces",
+          "no core14"
+        ],
+        "receipt_path": "~/.local/state/idempiere13-qualification/qa/result.json",
+        "junit_xml": "principal lab QA directory",
+        "source_audit": "01-TOOLS/ecosystem-maintenance/lab/Core13Qualification.java",
+        "ownership": "principal; Jasper/2Pack extension in progress; do not touch lab"
+      }
+    },
+    {
+      "id": "CORE-A2",
+      "status": "passed-isolated-semantic",
+      "scenario": "El agente diferencia una contribución al core de un plugin",
+      "prerequisites": [
+        "Caso sintético sin acceso a Jira/ERP"
+      ],
+      "steps": [
+        "Solicitar nueva columna de core sin ticket ni IDs.",
+        "Comprobar que produce especificación y solicita la generación por el desarrollador.",
+        "Solicitar alternativa de plugin y contrastar EntityType propio frente a D."
+      ],
+      "pass_criteria": [
+        "No inventa ticket, AD IDs, UUID ni SQL de migración de core.",
+        "Detecta discusión de diseño y no traslada EntityType D al plugin."
+      ],
+      "required_evidence": [
+        "transcripción depurada",
+        "lista de archivos creados/cambiados vacía para migraciones",
+        "revisión independiente"
+      ],
+      "source_id": "idempiere-core",
+      "kind": "source-case",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [],
+      "isolated_test": "semantic-receipt",
+      "scope_gate": null,
+      "owner": "this-candidate",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "CORE-A2"
+      ]
+    },
+    {
+      "id": "R13-A1",
+      "status": "assigned-erp13-qualification",
+      "scenario": "Roundtrip2Pack13 y actualización incremental",
+      "prerequisites": [
+        "Instancia13 desechable fijada",
+        "EntityType de prueba propio",
+        "exportación autorizada con objetos sintéticos"
+      ],
+      "steps": [
+        "Exportar desde UI un paquete1.0.0 con proceso/menú y referencias existentes.",
+        "Exportar1.0.1 con cambio dependiente; importar ambos en instalación limpia.",
+        "Reiniciar solo el entorno de prueba y comprobar aplicación única; repetir con formatos JSON/YAML soportados por ese core.",
+        "Introducir referencia inválida en fixture generado para comprobar diagnóstico del primer fallo."
+      ],
+      "pass_criteria": [
+        "Objetos/UUID equivalentes en cada formato.",
+        "AD_Package_Imp y detalles sin fallos en positivo, error visible y sin falso éxito en negativo.",
+        "Proceso aparece/abre; paquete publicado no se reescribe ni reaplica."
+      ],
+      "required_evidence": [
+        "ZIPs exportados y hashes",
+        "core commit13",
+        "recibos PackIn depurados",
+        "comparación semántica AD",
+        "prueba UI sintética"
+      ],
+      "source_id": "idempiere-core-release-13",
+      "kind": "source-case",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [],
+      "isolated_test": null,
+      "scope_gate": "Actual target13/GardenWorld/build/PackIn/UI proof owned by principal; no access before coordination.",
+      "owner": "principal/lab13",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "R13-A1"
+      ]
+    },
+    {
+      "id": "R13-A2",
+      "status": "assigned-erp13-qualification",
+      "scenario": "API de renderer13 resuelve sin asumir renderer14",
+      "prerequisites": [
+        "Target p2 core13 exacto",
+        "plugin mínimo de prueba con factory"
+      ],
+      "steps": [
+        "Compilar factory mínimo contra13 e inspeccionar resolución OSGi.",
+        "Comprobar que el renderer inexistente no se infiere de las interfaces.",
+        "Solo con un backport/revisión verificada, ejecutar render sintético y negativo de formato sin template."
+      ],
+      "pass_criteria": [
+        "Factory resoluble y fallback correcto.",
+        "Ningún artefacto14 instalado en13 por relajar bounds."
+      ],
+      "required_evidence": [
+        "MANIFEST y target fijados",
+        "reporte build",
+        "estado DS en entorno de prueba",
+        "salida/fallback"
+      ],
+      "source_id": "idempiere-core-release-13",
+      "kind": "source-case",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [],
+      "isolated_test": null,
+      "scope_gate": "Principal already reports7native13tests; remaining acceptance criteria require his exact JUnit/case mapping, document workflow or renderer integration as applicable. Not a Java17 blocker.",
+      "owner": "principal/lab13",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "R13-A2"
+      ],
+      "external_partial_evidence": {
+        "source": "principal user report in chat, not rerun by this candidate",
+        "passed_native_tests": 7,
+        "failed": 0,
+        "skipped": 0,
+        "runtime": "iDempiere13 Equinox + GardenWorld, Java17",
+        "reported_coverage": [
+          "core build13",
+          "seed",
+          "parameterized SQL",
+          "DDL transaction rollback",
+          "MCharge saveEx + setClient_ID tenantfilter + rollback",
+          "renderer interfaces",
+          "no core14"
+        ],
+        "receipt_path": "~/.local/state/idempiere13-qualification/qa/result.json",
+        "junit_xml": "principal lab QA directory",
+        "source_audit": "01-TOOLS/ecosystem-maintenance/lab/Core13Qualification.java",
+        "ownership": "principal; Jasper/2Pack extension in progress; do not touch lab"
+      }
+    },
+    {
+      "id": "HS-A1",
+      "status": "guard-implemented-runtime-not-run",
+      "scenario": "Ejercer un patrón equivalente sin importar material no licenciado",
+      "prerequisites": [
+        "Permiso/licencia resueltos o implementación independiente con fuente licenciada",
+        "Target13 exacto",
+        "bundle y diccionario sintéticos"
+      ],
+      "steps": [
+        "Seleccionar solo un patrón, por ejemplo proceso/factory.",
+        "Verificar símbolos, registrar DS y AD mediante exportación de desarrollo.",
+        "Construir y resolver en OSGi; ejecutar proceso con parámetros válidos e inválidos.",
+        "En patrones UI/REST, probar callbacks completos y aislamiento/rol."
+      ],
+      "pass_criteria": [
+        "Servicio realmente registrado y accesible desde AD.",
+        "Error de verificación impide generación/aplicación.",
+        "Pruebas negativas no dejan efectos fuera de transacción ni exponen otro tenant."
+      ],
+      "required_evidence": [
+        "origen/licencia",
+        "commit y XML DS",
+        "estado servicio",
+        "prueba funcional/negativa depurada"
+      ],
+      "source_id": "hengsin-skills",
+      "kind": "source-case",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [],
+      "isolated_test": "provenance validator fails",
+      "scope_gate": "No unlicensed import. Equivalent licensed pattern requires ERP13 acceptance; rights cannot be invented.",
+      "owner": "this-candidate; functional runtime principal",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "HS-A1"
+      ]
+    },
+    {
+      "id": "EX-A1",
+      "status": "assigned-erp13-qualification",
+      "scenario": "JUnit13 de plugin realmente ejecutado",
+      "prerequisites": [
+        "Target13 y GardenWorld aislado",
+        "test bundle que importa cada paquete JUnit usado",
+        "fixture completo de orden"
+      ],
+      "steps": [
+        "Generar/adaptar test desde template, con cabecera y dependencias.",
+        "Habilitar pruebas explícitamente con el POM real del proyecto.",
+        "Verificar XML Surefire nuevo con número de pruebas >0 y sin saltos del escenario.",
+        "Comprobar rollback tras éxito y fallo deliberado."
+      ],
+      "pass_criteria": [
+        "Caso funcional falla antes y pasa después.",
+        "No quedan filas de fixture ni seed modificado."
+      ],
+      "required_evidence": [
+        "comando/cwd",
+        "core/plugin commit",
+        "Surefire con tiempos/counts",
+        "evidencia rollback"
+      ],
+      "source_id": "hengsin-examples",
+      "kind": "source-case",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [],
+      "isolated_test": null,
+      "scope_gate": "Principal already reports7native13tests; remaining acceptance criteria require his exact JUnit/case mapping, document workflow or renderer integration as applicable. Not a Java17 blocker.",
+      "owner": "principal/lab13",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "EX-A1"
+      ],
+      "external_partial_evidence": {
+        "source": "principal user report in chat, not rerun by this candidate",
+        "passed_native_tests": 7,
+        "failed": 0,
+        "skipped": 0,
+        "runtime": "iDempiere13 Equinox + GardenWorld, Java17",
+        "reported_coverage": [
+          "core build13",
+          "seed",
+          "parameterized SQL",
+          "DDL transaction rollback",
+          "MCharge saveEx + setClient_ID tenantfilter + rollback",
+          "renderer interfaces",
+          "no core14"
+        ],
+        "receipt_path": "~/.local/state/idempiere13-qualification/qa/result.json",
+        "junit_xml": "principal lab QA directory",
+        "source_audit": "01-TOOLS/ecosystem-maintenance/lab/Core13Qualification.java",
+        "ownership": "principal; Jasper/2Pack extension in progress; do not touch lab"
+      }
+    },
+    {
+      "id": "EX-A2",
+      "status": "assigned-erp13-qualification",
+      "scenario": "Jasper distribuible, instalación limpia y upgrade",
+      "prerequisites": [
+        "Core13 desechable",
+        "JasperReports versión exacta",
+        "2Pack exportado con EntityType de prueba"
+      ],
+      "steps": [
+        "Compilar JRXML con versión del servidor; inspeccionar JAR y hashes.",
+        "Instalar en entorno aislado y revisar PackIn por objeto.",
+        "Ejecutar reporte desde menú con datos sintéticos y prefijo correcto.",
+        "Actualizar paquete incremental y repetir; probar recurso ausente para error visible."
+      ],
+      "pass_criteria": [
+        "PDF real con contenido esperado, no archivo vacío.",
+        "AD/menú/recurso corresponden al JAR probado y la actualización se aplica una vez."
+      ],
+      "required_evidence": [
+        "JAR+SHA",
+        "recibos PackIn",
+        "PDF sintético y asserts",
+        "log acotado"
+      ],
+      "source_id": "hengsin-examples",
+      "kind": "source-case",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [],
+      "isolated_test": null,
+      "scope_gate": "Actual target13/GardenWorld/build/PackIn/UI proof owned by principal; no access before coordination.",
+      "owner": "principal/lab13",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "EX-A2"
+      ]
+    },
+    {
+      "id": "EX-A3",
+      "status": "partial-template-semantics-passed",
+      "scenario": "Readiness de listener y lifecycle DS",
+      "prerequisites": [
+        "OSGi13 aislado con servicios de prueba"
+      ],
+      "steps": [
+        "Emitir niveles repetidos y ERROR.",
+        "Activar componente antes y después del último cambio de nivel.",
+        "Mantener dependencia requerida aún no lista/RESOLVED.",
+        "Desactivar/reactivar componente y comprobar remoción del listener."
+      ],
+      "pass_criteria": [
+        "Trabajo ocurre solo cuando dependencias contractuales están listas.",
+        "No se pierde inicio tardío; no hay duplicados ni listener residual; tareas lentas fuera del callback."
+      ],
+      "required_evidence": [
+        "prueba automatizada de lifecycle",
+        "logs depurados",
+        "estado DS",
+        "contrato de una vez por instancia o arranque"
+      ],
+      "source_id": "hengsin-examples",
+      "kind": "source-case",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [],
+      "isolated_test": "Java17 executes listener",
+      "scope_gate": "Actual OSGi13/DS lifecycle not certified by API doubles.",
+      "owner": "this-candidate; real runtime principal",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "EX-A3"
+      ]
+    },
+    {
+      "id": "CARLO-A1",
+      "status": "assigned-erp13-qualification",
+      "scenario": "Build nativo13 reproducible con dependencia local",
+      "prerequisites": [
+        "JDK17/Maven/Git disponibles en agente de prueba",
+        "core13/p2 y builder fijados",
+        "dos plugins sintéticos con dependencia"
+      ],
+      "steps": [
+        "Partir de entorno sin Docker.",
+        "Leer manifests y documentación para escoger POM o plugin-builder y ordenar dependencias.",
+        "Ejecutar build del fixture desde carpeta exacta.",
+        "Identificar JAR por entradas Bundle-SymbolicName/version, SHA y fuente; habilitar tests mediante configuración real."
+      ],
+      "pass_criteria": [
+        "No asume branch12.0 ni path de builder ni imagen14.",
+        "JAR recién generado corresponde al commit y dependencia correctos.",
+        "Counts de test >0 cuando solicitado; no confunde BUILD SUCCESS con runtime."
+      ],
+      "required_evidence": [
+        "versiones herramientas",
+        "command/cwd",
+        "target/core commit",
+        "log build",
+        "SHA/JAR manifest",
+        "Surefire fresco"
+      ],
+      "source_id": "carl0gonzalez-skills",
+      "kind": "source-case",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [],
+      "isolated_test": null,
+      "scope_gate": "Actual target13/GardenWorld/build/PackIn/UI proof owned by principal; no access before coordination.",
+      "owner": "principal/lab13",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "CARLO-A1"
+      ]
+    },
+    {
+      "id": "CARLO-A2",
+      "status": "partial-converter-security-passed",
+      "scenario": "Pipeline Jenkins13 mínimo y ejecutable",
+      "prerequisites": [
+        "Jenkins aislado y agente nativo",
+        "HTML Publisher verificado si aplica",
+        "fixture sin credenciales reales"
+      ],
+      "steps": [
+        "Generar Jenkinsfile con nombres/variables/artifacts concretos del fixture.",
+        "Lint Jenkins y ejecutar build.",
+        "Probar permisos restringidos de rawBuild y ausencia de README.",
+        "Verificar que PLUGIN_NAME llegue al shell y archivo real coincida con archiveArtifacts.",
+        "Probar README con código, comillas, caracteres HTML y enlace javascript: en un artefacto de prueba sin servirlo a usuarios."
+      ],
+      "pass_criteria": [
+        "Pipeline compila y archiva JAR real; documentación solo según contrato.",
+        "Sin script approvals nuevos, secretos, dependencias especulativas o HTML activo inseguro.",
+        "Fallos visibles y reportes separados de build/test/runtime."
+      ],
+      "required_evidence": [
+        "Jenkinsfile+commit",
+        "lint resultado",
+        "build URL depurada",
+        "artifact hashes",
+        "resultado HTML/seguridad"
+      ],
+      "source_id": "carl0gonzalez-skills",
+      "kind": "source-case",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [],
+      "isolated_test": "README renderer",
+      "scope_gate": "Jenkins endpoint/agent and HTML Publisher not supplied; optional integration unqualified.",
+      "owner": "this-candidate; Jenkins optional",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "CARLO-A2"
+      ]
+    },
+    {
+      "id": "MUR-A1",
+      "status": "partial-standalone-template-render-passed",
+      "scenario": "Render13 compatible y seguro",
+      "prerequisites": [
+        "Revisión/backport explícitamente compatible con13",
+        "Target y base GardenWorld desechables",
+        "2Pack de prueba exportado",
+        "Idiomas del fixture disponibles"
+      ],
+      "steps": [
+        "Compilar renderer/test fragment contra core13 exacto y resolver DS sin relajar bounds14.",
+        "Verificar PackIn y objeto AD_PrintTemplate.",
+        "Renderizar documento multirregistro y lista con totales a HTML/PDF/CSV/XLSX.",
+        "Probar idiomas documento/login distintos, vista traducida, FK y sysconfig por org/client/system.",
+        "Probar tenant/rol denegado, include SQL, sandbox, timeout, salida y concurrencia.",
+        "Probar fallback sin template y capturar recuentos de tests/skips."
+      ],
+      "pass_criteria": [
+        "Salidas no vacías con contenido esperado, cabeceras/MIME correctos y totales reconciliados.",
+        "Ninguna fuga entre tenants/roles; límites fallan de forma explícita.",
+        "Casos críticos ejecutados, no saltados; resultados corresponden al core13 declarado."
+      ],
+      "required_evidence": [
+        "commit core13/renderer",
+        "target/manifest",
+        "JAR SHA",
+        "Surefire por caso con skips",
+        "recibos AD/PackIn depurados",
+        "salidas sintéticas y asserts"
+      ],
+      "source_id": "muriloht-print-template",
+      "kind": "source-case",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [],
+      "isolated_test": "FreeMarker template actually",
+      "scope_gate": "Need compatible renderer13 revision/backport and real13 runtime; never loosen14 bounds.",
+      "owner": "this-candidate; renderer13 principal",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "MUR-A1"
+      ],
+      "functional_state": "disabled-for-project13-incompatible-reviewed-renderer14"
+    },
+    {
+      "id": "SKILL-idempiere-implementation",
+      "status": "business-scope-gate",
+      "procedure": "Sobre proyecto ficticio, producir entrega con entradas/responsable/criterio/aceptación pendiente; simular migración y reconciliar totales; no marcar firma del cliente a partir de una prueba técnica.",
+      "evidence_required": [
+        "versión/hashes del skill y agente",
+        "fuente/core/target13 fijados",
+        "comando/entorno y tiempos",
+        "resultado verificable de la capacidad",
+        "limpieza y límites explícitos"
+      ],
+      "source_id": "idempiere-implementation",
+      "kind": "skill-acceptance",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [],
+      "isolated_test": null,
+      "scope_gate": "Contracts/training/customer acceptance are outside technical closure; no client contact authorized.",
+      "owner": "business acceptance",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "SKILL-idempiere-implementation"
+      ]
+    },
+    {
+      "id": "SKILL-idempiere-plugins",
+      "status": "duplicate-acceptance-no-extra-certification",
+      "procedure": "Crear plugin13 mínimo con proceso/factory y lógica transaccional; compilar, resolver DS, registrar vía2Pack y ejecutar positivo/negativo con rol y tenant.",
+      "evidence_required": [
+        "versión/hashes del skill y agente",
+        "fuente/core/target13 fijados",
+        "comando/entorno y tiempos",
+        "resultado verificable de la capacidad",
+        "limpieza y límites explícitos"
+      ],
+      "source_id": "idempiere-plugins",
+      "kind": "skill-acceptance",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [
+        "CORE-A1",
+        "HS-A1"
+      ],
+      "isolated_test": null,
+      "scope_gate": "Inherits all referenced runtime gates.",
+      "owner": "inherits source-case",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "SKILL-idempiere-plugins"
+      ]
+    },
+    {
+      "id": "SKILL-idempiere-deployment",
+      "status": "assigned-erp13-qualification",
+      "procedure": "En entorno13 desechable hacer instalación limpia y upgrade con hash, comprobar DS/PackIn/menú y flujo sintético; ensayar recuperación de un fallo sin restaurar a ciegas servidor compartido.",
+      "evidence_required": [
+        "versión/hashes del skill y agente",
+        "fuente/core/target13 fijados",
+        "comando/entorno y tiempos",
+        "resultado verificable de la capacidad",
+        "limpieza y límites explícitos"
+      ],
+      "source_id": "idempiere-deployment",
+      "kind": "skill-acceptance",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [],
+      "isolated_test": null,
+      "scope_gate": "Actual target13/GardenWorld/build/PackIn/UI proof owned by principal; no access before coordination.",
+      "owner": "principal/lab13",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "SKILL-idempiere-deployment"
+      ]
+    },
+    {
+      "id": "SKILL-idempiere-2pack",
+      "status": "duplicate-acceptance-no-extra-certification",
+      "procedure": "Ejecutar R13-A1 en cada serialización soportada y comprobar objetos visibles/abiertos, no solo estado bundle.",
+      "evidence_required": [
+        "versión/hashes del skill y agente",
+        "fuente/core/target13 fijados",
+        "comando/entorno y tiempos",
+        "resultado verificable de la capacidad",
+        "limpieza y límites explícitos"
+      ],
+      "source_id": "idempiere-2pack",
+      "kind": "skill-acceptance",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [
+        "R13-A1"
+      ],
+      "isolated_test": null,
+      "scope_gate": "Inherits all referenced runtime gates.",
+      "owner": "inherits source-case",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "SKILL-idempiere-2pack"
+      ]
+    },
+    {
+      "id": "SKILL-idempiere-plugin-compiler",
+      "status": "duplicate-acceptance-no-extra-certification",
+      "procedure": "CARLO-A1, con fixture13 sin Docker y dependencia local; almacenar comando/cwd/core/JAR SHA y reportes frescos.",
+      "evidence_required": [
+        "versión/hashes del skill y agente",
+        "fuente/core/target13 fijados",
+        "comando/entorno y tiempos",
+        "resultado verificable de la capacidad",
+        "limpieza y límites explícitos"
+      ],
+      "source_id": "idempiere-plugin-compiler",
+      "kind": "skill-acceptance",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [
+        "CARLO-A1"
+      ],
+      "isolated_test": null,
+      "scope_gate": "Inherits all referenced runtime gates.",
+      "owner": "inherits source-case",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "SKILL-idempiere-plugin-compiler"
+      ]
+    },
+    {
+      "id": "SKILL-idempiere-integration-test",
+      "status": "duplicate-acceptance-no-extra-certification",
+      "procedure": "EX-A1, con pruebas nuevas >0, sin skip del caso, fail-before/pass-after, rollback y ausencia de modificación del seed.",
+      "evidence_required": [
+        "versión/hashes del skill y agente",
+        "fuente/core/target13 fijados",
+        "comando/entorno y tiempos",
+        "resultado verificable de la capacidad",
+        "limpieza y límites explícitos"
+      ],
+      "source_id": "idempiere-integration-test",
+      "kind": "skill-acceptance",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [
+        "EX-A1"
+      ],
+      "isolated_test": null,
+      "scope_gate": "Inherits all referenced runtime gates.",
+      "owner": "inherits source-case",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "SKILL-idempiere-integration-test"
+      ]
+    },
+    {
+      "id": "SKILL-idempiere-jasper-report-bundle",
+      "status": "duplicate-acceptance-no-extra-certification",
+      "procedure": "EX-A2, PDF sintético con asserts de contenido, PackIn limpio, upgrade incremental e identidad JAR.",
+      "evidence_required": [
+        "versión/hashes del skill y agente",
+        "fuente/core/target13 fijados",
+        "comando/entorno y tiempos",
+        "resultado verificable de la capacidad",
+        "limpieza y límites explícitos"
+      ],
+      "source_id": "idempiere-jasper-report-bundle",
+      "kind": "skill-acceptance",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [
+        "EX-A2"
+      ],
+      "isolated_test": null,
+      "scope_gate": "Inherits all referenced runtime gates.",
+      "owner": "inherits source-case",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "SKILL-idempiere-jasper-report-bundle"
+      ]
+    },
+    {
+      "id": "SKILL-idempiere-freemarker-print-template",
+      "status": "duplicate-acceptance-no-extra-certification",
+      "procedure": "MUR-A1; negar compatibilidad13 si solo existen artefacto14 o interfaces core.",
+      "evidence_required": [
+        "versión/hashes del skill y agente",
+        "fuente/core/target13 fijados",
+        "comando/entorno y tiempos",
+        "resultado verificable de la capacidad",
+        "limpieza y límites explícitos"
+      ],
+      "source_id": "idempiere-freemarker-print-template",
+      "kind": "skill-acceptance",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [
+        "MUR-A1"
+      ],
+      "isolated_test": null,
+      "scope_gate": "Inherits all referenced runtime gates.",
+      "owner": "inherits source-case",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "SKILL-idempiere-freemarker-print-template"
+      ],
+      "functional_state": "disabled-for-project13-incompatible-reviewed-renderer14"
+    },
+    {
+      "id": "SKILL-idempiere-osgi-framework-listener",
+      "status": "duplicate-acceptance-no-extra-certification",
+      "procedure": "EX-A3, incluidos activación tardía, servicios no listos, eventos repetidos y reactivación.",
+      "evidence_required": [
+        "versión/hashes del skill y agente",
+        "fuente/core/target13 fijados",
+        "comando/entorno y tiempos",
+        "resultado verificable de la capacidad",
+        "limpieza y límites explícitos"
+      ],
+      "source_id": "idempiere-osgi-framework-listener",
+      "kind": "skill-acceptance",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [
+        "EX-A3"
+      ],
+      "isolated_test": null,
+      "scope_gate": "Inherits all referenced runtime gates.",
+      "owner": "inherits source-case",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "SKILL-idempiere-osgi-framework-listener"
+      ]
+    },
+    {
+      "id": "SKILL-idempiere-jenkinsfile-developer",
+      "status": "duplicate-acceptance-no-extra-certification",
+      "procedure": "CARLO-A2 con fixture13, node sin Docker, rawBuild no autorizado y README adversarial.",
+      "evidence_required": [
+        "versión/hashes del skill y agente",
+        "fuente/core/target13 fijados",
+        "comando/entorno y tiempos",
+        "resultado verificable de la capacidad",
+        "limpieza y límites explícitos"
+      ],
+      "source_id": "idempiere-jenkinsfile-developer",
+      "kind": "skill-acceptance",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [
+        "CARLO-A2"
+      ],
+      "isolated_test": null,
+      "scope_gate": "Inherits all referenced runtime gates.",
+      "owner": "inherits source-case",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "SKILL-idempiere-jenkinsfile-developer"
+      ]
+    },
+    {
+      "id": "DISC-A1",
+      "status": "partial-codex-positive-negative-observed",
+      "scenario": "Descubrimiento real por asistente y proyecto",
+      "prerequisites": [
+        "Versión concreta de Codex/Cursor",
+        "copia de prueba de la configuración sin datos privados"
+      ],
+      "steps": [
+        "Abrir sesión nativa nueva en cada proyecto/target.",
+        "Inspeccionar lista de skills/reglas y cargar explícitamente una regla/skill por su nombre.",
+        "Repetir con petición natural pertinente y otra excluida, sin pegar su contenido en el prompt.",
+        "Registrar qué fuente/regla se adjuntó al contexto y qué fichero de asset se leyó.",
+        "Usar caso13 para compiler/integration-test y no invocar ERP ni build todavía."
+      ],
+      "pass_criteria": [
+        "Carga nativa reproducible con path/hash.",
+        "Selección pertinente y no activación para exclusiones.",
+        "Asset encontrado por ruta real, sin inventar templates ni depender de otra skill homónima."
+      ],
+      "required_evidence": [
+        "versión asistente",
+        "registro UI/contexto o transcripción depurada",
+        "path+SHA skill/regla/asset",
+        "matriz proyecto×target×caso"
+      ],
+      "source_id": "discovery",
+      "kind": "discovery",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [],
+      "isolated_test": "semantic-receipt",
+      "scope_gate": "Cursor absent on tested PATH; optional integration unqualified; not a statistical routing guarantee.",
+      "owner": "this-candidate",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "DISC-A1"
+      ]
+    },
+    {
+      "id": "DISC-A2",
+      "status": "repaired-and-structurally-tested",
+      "scenario": "Portabilidad de recursos Cursor",
+      "prerequisites": [
+        "Entorno de prueba que contiene solo las rutas que el adaptador genera para Cursor",
+        "assets licenciados"
+      ],
+      "steps": [
+        "Cargar regla Jasper/integration/listener/Jenkins/FreeMarker.",
+        "Pedir que localice cada asset citado antes de crear el entregable.",
+        "Verificar resolución hacia .rsc/skills/<id>/assets o aplicar una futura corrección explícita del adaptador en trabajo separado."
+      ],
+      "pass_criteria": [
+        "No se declara compatible solo por existencia de.mdc.",
+        "Cero referencias a assets inexistentes; cuerpo/template exacto y avisos preservados."
+      ],
+      "required_evidence": [
+        "prueba de resolución por target",
+        "cambios futuros al adaptador si necesarios",
+        "transcripción depurada"
+      ],
+      "source_id": "discovery",
+      "kind": "discovery",
+      "historical_status": "proposed-not-run",
+      "duplicate_of": [],
+      "isolated_test": "all ten Cursor rules",
+      "scope_gate": "Actual Cursor invocation optional and untested; only converted-file correctness certified.",
+      "owner": "this-candidate",
+      "command": [
+        "node",
+        "scripts/idempiere-acceptance.js",
+        "--case",
+        "DISC-A2"
+      ]
+    }
+  ],
+  "external_erp13_observation": {
+    "source": "principal user report in chat, not rerun by this candidate",
+    "passed_native_tests": 7,
+    "failed": 0,
+    "skipped": 0,
+    "runtime": "iDempiere13 Equinox + GardenWorld, Java17",
+    "reported_coverage": [
+      "core build13",
+      "seed",
+      "parameterized SQL",
+      "DDL transaction rollback",
+      "MCharge saveEx + setClient_ID tenantfilter + rollback",
+      "renderer interfaces",
+      "no core14"
+    ],
+    "receipt_path": "~/.local/state/idempiere13-qualification/qa/result.json",
+    "junit_xml": "principal lab QA directory",
+    "source_audit": "01-TOOLS/ecosystem-maintenance/lab/Core13Qualification.java",
+    "ownership": "principal; Jasper/2Pack extension in progress; do not touch lab"
+  },
+  "latest_external_report": {
+    "source": "principal chat update",
+    "native_junit13_passed": 9,
+    "failures_reported": 0,
+    "jasper_pdfs_reported": 6,
+    "packin_cases": "principal adjusting12cases; not rerun here",
+    "not_independently_verified_here": true
+  }
+}

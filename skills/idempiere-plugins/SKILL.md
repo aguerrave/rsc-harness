@@ -1,6 +1,6 @@
 ---
 name: idempiere-plugins
-description: "Desarrollar y revisar plugins Java OSGi de iDempiere: factories, servicios declarativos, modelos, procesos y paquetes 2Pack. Úsala sobre código fuente, no para configurar procesos funcionales del cliente."
+description: "Desarrollar/revisar plugins Java OSGi de iDempiere y distinguir cambios de core que requieren ticket, discusión e IDs asignados: factories, servicios declarativos, modelos, procesos y paquetes 2Pack. Úsala sobre código fuente, no para configurar procesos funcionales del cliente."
 tags: ["idempiere", "java", "osgi", "2pack", "model", "process", "factory", "event", "validator", "callout", "beforesave", "parser", "matcher", "pruebas", "proceso"]
 recommends: ["idempiere-2pack", "idempiere-plugin-compiler", "idempiere-integration-test", "idempiere-jasper-report-bundle", "idempiere-freemarker-print-template", "idempiere-osgi-framework-listener", "idempiere-deployment"]
 origin: aguerrave
@@ -33,3 +33,12 @@ No generalices un formato bancario sintético a un banco real. Etiqueta las supo
 - Si el plugin expone API para otros plugins, conserva las firmas públicas: agrega sobrecargas y marca `@Deprecated` en lugar de borrar.
 
 Para compilar usa `idempiere-plugin-compiler`; para probar contra una base real, `idempiere-integration-test`.
+
+## Provenance
+
+Local guidance maintained by aguerrave. Project target13; community14 is development, not a certified deployment.
+- Source reference: https://github.com/idempiere/idempiere/tree/5228e70c2fd5d6953402e2d0cd3b77e280c24078 (GPL-2.0).
+
+## Core contribution boundary
+
+Read the target checkout AGENTS.md and contribution skills for core changes. A new core AD object, public API/default/dependency or data migration may require community design discussion before coding. Without a real IDEMPIERE ticket and assigned Centralized IDs, specify the change for the developer; never invent ticket numbers, IDs/UUIDs, DDL or migration SQL. The developer generates core migrations from the UI for PostgreSQL and Oracle and regenerates X_/I_ models. Private plugins instead use their registered EntityType, not D, and an exported2Pack. No public posting/contact without authorization.

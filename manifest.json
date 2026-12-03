@@ -2613,7 +2613,7 @@
     },
     {
       "id": "idempiere-plugins",
-      "description": "Desarrollar y revisar plugins Java OSGi de iDempiere: factories, servicios declarativos, modelos, procesos y paquetes 2Pack. Úsala sobre código fuente, no para configurar procesos funcionales del cliente.",
+      "description": "Desarrollar/revisar plugins Java OSGi de iDempiere y distinguir cambios de core que requieren ticket, discusión e IDs asignados: factories, servicios declarativos, modelos, procesos y paquetes 2Pack. Úsala sobre código fuente, no para configurar procesos funcionales del cliente.",
       "tags": [
         "idempiere",
         "java",
