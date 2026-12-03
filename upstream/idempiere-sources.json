@@ -5,13 +5,13 @@
       "id": "idempiere-core",
       "repo": "https://github.com/idempiere/idempiere.git",
       "branch": "master",
-      "pinned": "5228e70c2fd5d6953402e2d0cd3b77e280c24078",
+      "pinned": "dab11212e6a8b9034d25b2e4b9fa0b8862486db6",
       "paths": [
         "AGENTS.md",
         ".agents/skills"
       ],
       "license": "GPL-2.0",
-      "use": "Rules re-expressed in idempiere-plugins and idempiere-integration-test. Its skills target core contribution and are not imported. 2026-12-01: reviewed-no-impact for a50652dc..5228e70c. Tracked AGENTS/skills and license paths are unchanged. Community 14 changes outside those paths do not alter the project guidance for 13.",
+      "use": "Rules re-expressed in idempiere-plugins and idempiere-integration-test. The upstream skills target core contribution and are not imported. 2026-12-02: reviewed-no-impact for 5228e70c..dab11212. Tracked AGENTS/skills and license paths are unchanged. IDEMPIERE-7220 concerns community 14 JDBC connection checkout and does not change project guidance for 13.",
       "tracks": [
         "idempiere-plugins",
         "idempiere-integration-test"

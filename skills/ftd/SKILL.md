@@ -47,9 +47,10 @@ status: in-progress
 ## Next            — the single next step, so an interruption costs nothing
 ```
 
-The frontmatter says whose work it is, so «¿qué ha hecho cada uno?» has an answer. You never close
-it by hand: when the branch lands on the default branch, rsc's post-merge hook sets `status: done`
-and replaces Next with where and when it merged (on a closed default branch, via `rsc/knowledge`).
+On a feature branch, rsc's post-merge hook sets `status: done` when the branch lands and records
+the merge under Next. When working directly on the default branch, finish the checklist and record
+the observed evidence, then set `status: done` and update Next in the commit that completes the task.
+Keep unfinished work in progress.
 
 No decision journal, no phase records, no approvals. If a decision was meaningful, one line of
 rationale goes next to the task it belongs to.
@@ -64,7 +65,7 @@ the chain: a result asserted without evidence is treated as not done.
 The lane inherits ASDD's per-task loop, cut to its floor:
 
 1. **Self-check** — run the change's own check and record the output under Evidence.
-2. **`npx --yes --package=github:aguerrave/rsc-harness#v4.2.2-aguerrave.1 rsc risk`** — the tier of what changed (same path table as the sello; works
+2. **`npx --yes --package=github:aguerrave/rsc-harness#v4.2.3-aguerrave.1 rsc risk`** — the tier of what changed (same path table as the sello; works
    with it off).
 3. **Tier ≥ 1 → one fresh-context reviewer** (`../review/SKILL.md`, per-task mode). Tier 0 → none.
 4. **Mandatory controls** — tests, build, the security scan the project has. What did not run is
@@ -73,7 +74,7 @@ The lane inherits ASDD's per-task loop, cut to its floor:
 **Escalate to `asdd`** when `rsc risk` says **tier 2**, or when the change contradicts a decision
 already recorded in `decisions.md`: the feature document becomes its spec input, as below.
 
-**This escalation is enforced, not advised.** A tier-2 branch cannot be pushed or opened as a PR until a spec linked to it (`branch: <name>` in its frontmatter) passes `npx --yes --package=github:aguerrave/rsc-harness#v4.2.2-aguerrave.1 rsc spec gate`. Time pressure does not change the lane: escalate the moment `rsc risk` says tier 2, before writing more code.
+**This escalation is enforced, not advised.** A tier-2 branch cannot be pushed or opened as a PR until a spec linked to it (`branch: <name>` in its frontmatter) passes `npx --yes --package=github:aguerrave/rsc-harness#v4.2.3-aguerrave.1 rsc spec gate`. Time pressure does not change the lane: escalate the moment `rsc risk` says tier 2, before writing more code.
 
 ## Isolation
 
